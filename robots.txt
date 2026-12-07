@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Block direct .html duplicates from indexing (clean URLs are canonical)
+Disallow: /*.html$
+
+Sitemap: https://digitalnewsassociation.com/sitemap.xml

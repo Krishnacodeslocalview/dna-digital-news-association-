@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members | Digital News Association</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Members | Digital News Association">
+  <meta property="og:title" content="Members | Digital News Association">
+  <meta property="og:description" content="Registered member portals of the Digital News Association.">
+</head>
+<body>
+
+<button id="go-top" aria-label="Scroll to top"><i class="fas fa-angle-up"></i></button>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-wrap">
+        <img src="https://digitalnewsassociation.com/logo.png" alt="Digital News Association"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <div class="logo-fallback" style="display:none">DNA<span>Digital News Association</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="members.html" class="active">Members</a></li>
+        <li><a href="index.html#team">Board</a></li>
+        <li><a href="index.html#portals">Portals</a></li>
+        <li><a href="index.html#stories">Stories</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <a href="index.html#apply" class="btn btn-primary nav-cta">
+        <i class="fas fa-user"></i> Become a Member
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About Us</a>
+    <a href="members.html">Members</a>
+    <a href="index.html#team">Board of Directors</a>
+    <a href="index.html#portals">Portals</a>
+    <a href="index.html#stories">Success Stories</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="index.html#apply" class="btn btn-primary" style="justify-content:center;">Become a Member</a>
+  </div>
+</nav>
+
+<!-- ── PAGE HERO ── -->
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Members</span>
+      </div>
+      <h1>Registered <span>Members</span></h1>
+    </div>
+  </div>
+</div>
+
+<!-- ── MEMBERS TABLE ── -->
+<section class="members-section">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:32px;">
+      <span class="section-label">Our Network</span>
+      <h2 class="section-title" style="margin-bottom:0;">Member <span>Portals</span></h2>
+    </div>
+
+    <div class="members-search-bar">
+      <input type="text" id="search-input" placeholder="Search by name or URL…" oninput="filterMembers()">
+      <span class="members-count" id="members-count">Showing 21 members</span>
+    </div>
+
+    <div class="members-table-wrap">
+      <table class="members-table" id="members-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Portal Name</th>
+            <th>Website URL</th>
+          </tr>
+        </thead>
+        <tbody id="members-body">
+          <tr>
+            <td>1</td>
+            <td class="portal-title">Localview News</td>
+            <td><a class="portal-link" href="https://news.localview.in" target="_blank" rel="noopener">news.localview.in <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="portal-title">Panchayat Rajya Swarajya Samachar</td>
+            <td><a class="portal-link" href="https://panchayatrajyaswarajyasamachar.com" target="_blank" rel="noopener">panchayatrajyaswarajyasamachar.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="portal-title">Paigam E Ittehad</td>
+            <td><a class="portal-link" href="https://paigameittehad.com" target="_blank" rel="noopener">paigameittehad.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="portal-title">DailyView News</td>
+            <td><a class="portal-link" href="https://dailyview.news" target="_blank" rel="noopener">dailyview.news <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="portal-title">D Media</td>
+            <td><a class="portal-link" href="https://dmedia24.com" target="_blank" rel="noopener">dmedia24.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="portal-title">Public Reflect</td>
+            <td><a class="portal-link" href="https://publicreflect.com" target="_blank" rel="noopener">publicreflect.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="portal-title">NewsTrack Belgaum</td>
+            <td><a class="portal-link" href="https://newstrack-belgaum.com" target="_blank" rel="noopener">newstrack-belgaum.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td class="portal-title">Belgaumlive</td>
+            <td><a class="portal-link" href="https://belgaumlive.com" target="_blank" rel="noopener">belgaumlive.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td class="portal-title">Belgaum Buzz</td>
+            <td><a class="portal-link" href="https://belgaumbuzz.com" target="_blank" rel="noopener">belgaumbuzz.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td class="portal-title">Kira News Kannada</td>
+            <td><a class="portal-link" href="https://kiranewskannada.com" target="_blank" rel="noopener">kiranewskannada.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td class="portal-title">Siddi TV</td>
+            <td><a class="portal-link" href="https://sidditv.com" target="_blank" rel="noopener">sidditv.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td class="portal-title">Rajmudre News</td>
+            <td><a class="portal-link" href="https://rajmudrenews.com" target="_blank" rel="noopener">rajmudrenews.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td class="portal-title">UK Fast Kannada News</td>
+            <td><a class="portal-link" href="https://ukfast1.blogspot.com" target="_blank" rel="noopener">ukfast1.blogspot.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td class="portal-title">Nirbhay News</td>
+            <td><a class="portal-link" href="https://www.nirbhayanews.com" target="_blank" rel="noopener">nirbhayanews.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>15</td>
+            <td class="portal-title">All About Belgaum</td>
+            <td><a class="portal-link" href="https://allaboutbelgaum.com" target="_blank" rel="noopener">allaboutbelgaum.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>16</td>
+            <td class="portal-title">Belgaum Express</td>
+            <td><a class="portal-link" href="https://belgaumexpress.com" target="_blank" rel="noopener">belgaumexpress.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>17</td>
+            <td class="portal-title">Belgaav Kesari</td>
+            <td><a class="portal-link" href="https://belgaavkesari.in" target="_blank" rel="noopener">belgaavkesari.in <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>18</td>
+            <td class="portal-title">Vishwanath Suddhi</td>
+            <td><a class="portal-link" href="https://vishwanathsuddhi.com" target="_blank" rel="noopener">vishwanathsuddhi.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>19</td>
+            <td class="portal-title">Nation News Media Network</td>
+            <td><a class="portal-link" href="https://nationnews.co" target="_blank" rel="noopener">nationnews.co <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>20</td>
+            <td class="portal-title">Independent Sangram News</td>
+            <td><a class="portal-link" href="https://independentsangramnews.com" target="_blank" rel="noopener">independentsangramnews.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+          <tr>
+            <td>21</td>
+            <td class="portal-title">Dinamaana</td>
+            <td><a class="portal-link" href="https://dinamaana.com" target="_blank" rel="noopener">dinamaana.com <i class="fas fa-external-link-alt"></i></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:20px; font-size:13px; color:var(--muted); text-align:center;">
+      Want to be listed here? <a href="index.html#apply" style="color:var(--primary); font-weight:600;">Apply for membership</a>
+    </p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="contact">
+  <div class="footer-support-bar">
+    <div class="support-item">
+      <div class="support-icon"><i class="fas fa-phone-alt"></i></div>
+      <div><h6>90XX48XX71</h6><span>Support Line</span></div>
+    </div>
+    <div class="support-item">
+      <div class="support-icon"><i class="fas fa-headset"></i></div>
+      <div><h6>Support Center</h6><span>365 days full support</span></div>
+    </div>
+    <div class="support-item">
+      <div class="support-icon"><i class="fas fa-comments"></i></div>
+      <div><h6>Live Support</h6><span>Write to us online</span></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h5>Digital News Association</h5>
+        <p style="font-size:13px; line-height:1.7; margin-bottom:16px;">Empowering digital journalism across India. Building a stronger media community together.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="index.html#apply">Membership</a></li>
+          <li><a href="members.html">Member Portals</a></li>
+          <li><a href="index.html#stories">Success Stories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Information</h5>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Us</h5>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i><span>SPB Kings Mansion, Double Road, Azad Nagar, Belagavi, Karnataka 590016</span></li>
+          <li><i class="fas fa-phone-alt"></i><a href="tel:9008482471">9008482471</a></li>
+          <li><i class="fas fa-phone-alt"></i><a href="tel:9353245103">9353245103</a></li>
+          <li><i class="fas fa-envelope"></i><a href="mailto:contactus@digitalnewsassociation.com" style="font-size:12px;">contactus@digitalnewsassociation.com</a></li>
+        </ul>
+        <h5 style="margin-top:20px;">Newsletter</h5>
+        <form class="footer-newsletter" onsubmit="return false">
+          <input type="email" placeholder="Your email address">
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        <p>&copy; 2024 Digital News Association. All Rights Reserved.</p>
+        <p style="margin-top:4px;">Designed &amp; Hosted by <a href="https://localview.in/">Localview Tech Private Ltd</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const drawer = document.getElementById('mobile-drawer');
+  hamburger.addEventListener('click', () => drawer.classList.toggle('open'));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+  // Scroll to top
+  const goTop = document.getElementById('go-top');
+  window.addEventListener('scroll', () => goTop.classList.toggle('visible', window.scrollY > 300));
+  goTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Live search filter
+  function filterMembers() {
+    const q = document.getElementById('search-input').value.toLowerCase();
+    const rows = document.querySelectorAll('#members-body tr');
+    let visible = 0;
+    rows.forEach(row => {
+      const match = row.textContent.toLowerCase().includes(q);
+      row.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    document.getElementById('members-count').textContent =
+      `Showing ${visible} member${visible !== 1 ? 's' : ''}`;
+  }
+</script>
+
+</body>
+</html>

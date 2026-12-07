@@ -1,919 +1,471 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital News Association | Empowering Digital Journalism Across India</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 
-    <title>Empowering Digital Journalism: Success Stories | DIGITAL NEWS ASSOCIATION</title>
+  <!-- ===== SEO ===== -->
+  <meta name="description" content="Digital News Association (DNA) is a registered Self-Regulatory Body (SRB) under the IT Rules 2021, empowering ethical digital journalism across India. Learn why to join DNA, the rules to join, member benefits and the three-tier grievance redressal mechanism.">
+  <meta name="keywords" content="Digital News Association, DNA, Self-Regulatory Body, SRB, digital journalism India, IT Rules 2021, digital media ethics code, news publishers association, journalist membership India, grievance redressal, online news portal registration, press credentials India, Belagavi news association, how to join Digital News Association, why join DNA, rules to join DNA">
+  <meta name="author" content="Digital News Association">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="language" content="English">
+  <meta name="rating" content="General">
+  <meta name="theme-color" content="#1f3a5f">
+  <meta name="geo.region" content="IN-KA">
+  <meta name="geo.placename" content="Belagavi, Karnataka, India">
+  <link rel="canonical" href="https://digitalnewsassociation.com/">
 
-    <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="./assets/css/all.min.css">
-    <link rel="stylesheet" href="./assets/css/animate.css">
-    <link rel="stylesheet" href="./assets/css/odometer.css">
-    <link rel="stylesheet" href="./assets/css/nice-select.css">
-    <link rel="stylesheet" href="./assets/css/owl.min.css">
-    <link rel="stylesheet" href="./assets/css/magnific-popup.css">
-    <link rel="stylesheet" href="./assets/css/flaticon.css">
-    <link rel="stylesheet" href="./assets/css/main.css">
+  <!-- ===== Open Graph ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digital News Association">
+  <meta property="og:title" content="Digital News Association | Empowering Digital Journalism Across India">
+  <meta property="og:description" content="A registered Self-Regulatory Body under IT Rules 2021. Discover why to join DNA, the rules to join, and how we empower ethical digital journalism across India.">
+  <meta property="og:url" content="https://digitalnewsassociation.com/">
+  <meta property="og:image" content="https://digitalnewsassociation.com/favicon.png">
+  <meta property="og:locale" content="en_IN">
 
-    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+  <!-- ===== Twitter ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Digital News Association | Empowering Digital Journalism">
+  <meta name="twitter:description" content="A registered Self-Regulatory Body under IT Rules 2021, empowering ethical digital journalism across India.">
+  <meta name="twitter:image" content="https://digitalnewsassociation.com/favicon.png">
 
-
-
-    <link rel="icon" type="image/png" href="favicon.png">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Digital News Association">
-    <meta name="twitter:description" content="Your digital news association providing latest updates and insights.">
-    <meta name="twitter:image" content="./favicon.png">
-
-
-    <meta property="og:title" content="Digital News Association">
-    <meta property="og:description" content="Your digital news association providing latest updates and insights.">
-    <meta property="og:image" content="./favicon.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <script type="application/ld+json">
-        {
-          "@context": "http://schema.org",
-          "@type": "Organization",
-          "name": "Digital News Association",
-          "url": "https://digitalnewsassociation.com/",
-          "logo": "https://digitalnewsassociation.com/favicon.png",
-          "sameAs": [
-            "https://twitter.com/DigitalNewsAssoc",
-            "https://www.facebook.com/DigitalNewsAssociation",
-            "https://www.linkedin.com/company/digital-news-association"
-          ]
-        }
-        </script>
+  <!-- ===== Structured Data (Schema.org) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["NGO", "Organization"],
+        "@id": "https://digitalnewsassociation.com/#organization",
+        "name": "Digital News Association",
+        "alternateName": "DNA",
+        "url": "https://digitalnewsassociation.com/",
+        "logo": "https://digitalnewsassociation.com/logo.png.png",
+        "image": "https://digitalnewsassociation.com/favicon.png",
+        "description": "Digital News Association is a registered Self-Regulatory Body (SRB) under the IT Rules 2021, empowering ethical digital journalism across India.",
+        "foundingDate": "2020",
+        "areaServed": "IN",
+        "email": "contactus@digitalnewsassociation.com",
+        "telephone": "+91-9008482471",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Azad Nagar",
+          "addressLocality": "Belagavi",
+          "addressRegion": "Karnataka",
+          "postalCode": "590016",
+          "addressCountry": "IN"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-9008482471",
+          "contactType": "membership",
+          "email": "contactus@digitalnewsassociation.com",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi", "Kannada", "Marathi"]
+        },
+        "sameAs": [
+          "https://www.facebook.com/",
+          "https://twitter.com/",
+          "https://www.instagram.com/",
+          "https://www.linkedin.com/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://digitalnewsassociation.com/#website",
+        "url": "https://digitalnewsassociation.com/",
+        "name": "Digital News Association",
+        "inLanguage": "en-IN",
+        "publisher": { "@id": "https://digitalnewsassociation.com/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://digitalnewsassociation.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the Digital News Association (DNA)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Digital News Association (DNA) is a pan-India network and a registered Self-Regulatory Body (SRB) under the IT Rules 2021. It empowers digital journalists and news portals with training, mentorship, press recognition and a structured grievance redressal framework."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a Self-Regulatory Body (SRB)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Self-Regulatory Body (SRB) is an independent, industry-led organisation of digital news publishers. It is the second tier of the three-tier grievance mechanism under the IT Rules 2021. The SRB hears appeals, upholds the Code of Ethics and represents members before the Ministry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should I join the Digital News Association?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Joining DNA gives you credibility and recognition as a registered digital news portal, access to exclusive workshops and mentorship, press credentials, structured grievance handling under the SRB, a collective voice before authorities, and 365-day support."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the rules to join the Digital News Association?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "To join DNA you must run or represent a genuine digital news portal or be a working journalist, publish original and lawful content, agree to follow the Code of Ethics under the IT Rules 2021, appoint a grievance officer, provide valid identity and portal details, and complete the membership application."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the IT Rules 2021 for digital media?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 require digital news publishers in India to follow a Code of Ethics, appoint a grievance officer, and operate under a three-tier grievance redressal mechanism."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-
-
 <body>
 
-
-
-    <div class="all-sections">
-        <!-- ~~~ Loader & Go-Top ~~~ -->
-        <div class="overlayer"></div>
-        <div class="loader">
-            <div class="inner"></div>
-        </div>
-        <span class="go-top">
-            <i class="fas fa-angle-up"></i>
-        </span>
-        <!-- ~~~ Loader & Go-Top ~~~ -->
-
-
-        <!-- ~~~ Header Section ~~~ -->
-        <header>
-            <div class="custom-container">
-                <div class="header-area">
-                    <div class="logo">
-                        <a href="#">
-                            <img src="https://digitalnewsassociation.com/logo.png" alt="logo">
-                        </a>
-                    </div>
-                    <ul class="menu d-none d-lg-flex flex-wrap">
-                        <li>
-                            <a href="#0">Home</a>
-                         
-                        </li>
-                        <li>
-                            <a href="#">About Us</a>
-                        </li>
-                        <li>
-                            <a href="https://digitalnewsassociation.com/members.html">Members</a>
-                          
-                        </li>
-                        <li>
-                            <a href="#0">Why Us</a>
-                         
-                        </li>
-                        <li>
-                            <a href="#0">Blog</a>
-                         
-                        </li>
-                        <li>
-                            <a href="#">Contact</a>
-                        </li>
-                    </ul>
-                    <div class="header-bar ml-4">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                    <form class="course-search-form ml-auto mr-4">
-                        <select class="select-bar rounded">
-                            <option value="01">Location</option>
-                           
-                        </select>
-                        <input type="text" name="name" placeholder="Search" class="rounded">
-                        <button type="submit" class="rounded"><i class="flaticon-loupe"></i></button>
-                    </form>
-                    <a href="#apply" class="custom-button"><i class="fas fa-user"></i><span>Become Memeber </span></a>
-                </div>
-            </div>
-        </header>
-        <!-- ~~~ Header Section ~~~ -->
-
-        <!-- ~~~ Mobile Menu ~~~ -->
-        <div class="mobile-menu">
-            <span class="close-mobile-menu">
-                <i class="fas fa-times"></i>
-            </span>
-            <div class="w-100 d-flex flex-wrap justify-content-center align-items-center">
-                <form class="course-search-form mr-sm-4">
-                    <select class="select-bar rounded">
-                        <option value="01">location</option>
-                        
-                    </select>
-                    <input type="text" name="name" placeholder="Search" class="rounded">
-                    <button type="submit" class="rounded"><i class="flaticon-loupe"></i></button>
-                </form>
-                <a href="#apply" class="custom-button"><i class="fas fa-user"></i><span>Become Member</span></a>
-                <div class="w-100 d-lg-none">
-                    <ul class="menu">
-                        <li>
-                            <a href="#0">Home</a>
-                          
-                        </li>
-                        <li>
-                            <a href="#">About Us</a>
-                        </li>
-                        <li>
-                            <a href="https://digitalnewsassociation.com/members.html">Members</a>
-                           
-                        </li>
-                        <li>
-                            <a href="#0">Why Us</a>
-                           
-                        </li>
-                        <li>
-                            <a href="#0">Grievances</a>
-                            
-                        </li>
-                        <li>
-                            <a href="contact.html">Contact</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <!-- ~~~ Mobile Menu ~~~ -->
-
-
-        <!-- ~~~ Banner Section ~~~ -->
-        <section class="banner-section banner-overlay bg_img" data-img="./assets/images/banner/banner-bg.gif">
-            <div class="container">
-                <div class="banner-content cl-white">
-                    <h3 class="subtitle">Looking to Explore</h3>
-                    <h1 class="title">Your Knowledge</h1>
-                    <p>Curious to delver deeper into the realm of digital news? Look no further than the Digital News Association. Just as inquisitive minds seek knowledge, our association offers a wealth of resources and insights waiting to be discovered.</p>
-                    <div class="banner-button-area">
-                        <a href="#memebrs" class="custom-button btn-md">Memebrs<i class="fas fa-play-circle"></i></a>
-                        <a href="#apply" class="custom-button btn-md theme-one">Become Member<i class="flaticon-tap-1"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="banner-thumb">
-                <div class="rounded-shape shape-1"></div>
-                <div class="rounded-shape shape-2"></div>
-                <div class="rounded-shape shape-3"></div>
-                <img src="./assets/images/banner/banner.png" alt="banner">
-            </div>
-        </section>
-        <!-- ~~~ Banner Section ~~~ -->
-
-
-        <!-- ~~~ Feature Section ~~~ -->
-        <section class="feature-section pt-120 pb-120">
-            <div class="container">
-                <div class="section-header">
-                    <span class="category">Features</span>
-                    <h2 class="title"><span>Our Special</span> Features</h2>
-                </div>
-                <div class="row justify-content-center mb-30-none">
-                    <div class="col-xl-3 col-md-6 col-sm-10">
-                        <div class="feature-item">
-                            <div class="icon">
-                                <i class="fas fa-book-reader"></i>
-                            </div>
-                            <div class="content">
-                                <h6 class="title">Education Services</h6>
-                                <span class="shape"></span>
-                                <p class="fs-sm">Elevate your skills with our specialized workshops and immersive training programs.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6 col-sm-10">
-                        <div class="feature-item">
-                            <div class="icon">
-                                <i class="fas fa-laptop-house"></i>
-                            </div>
-                            <div class="content">
-                                <h6 class="title">Online/Offline Class</h6>
-                                <span class="shape"></span>
-                                <p class="fs-sm">Gain access to both online and offline classes for flexible  learning experiences
-
-
-
-
-                                    .</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6 col-sm-10">
-                        <div class="feature-item">
-                            <div class="icon">
-                                <i class="fas fa-chalkboard-teacher"></i>
-                            </div>
-                            <div class="content">
-                                <h6 class="title">Expert Mentor</h6>
-                                <span class="shape"></span>
-                                <p class="fs-sm">Leverage the guidance of expert mentors to maximize your potential and achieve your goals.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6 col-sm-10">
-                        <div class="feature-item">
-                            <div class="icon">
-                                <i class="fas fa-headset"></i>
-                            </div>
-                            <div class="content">
-                                <h6 class="title">Lifetime Support</h6>
-                                <span class="shape"></span>
-                                <p class="fs-sm">Receive lifetime support on your educational journey, ensuring continuous growth and success.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- ~~~ Feature Section ~~~ -->
-
-
-        <!-- ~~~ Course Section ~~~ -->
-       
-       
-<section class="course-section pt-120 pb-120 section-bg oh pos-rel instructor-section pt-120 pb-120 gradient-bg"> <div class="course-top-shape">
-    <img src="./assets/images/course/course-top-shape.png" alt="course">
+<!-- PAGE LOADER : mic Â· mobile Â· digital news world -->
+<div id="page-loader">
+  <div class="loader-box">
+    <div class="loader-icons">
+      <span class="li" style="--i:0" data-label="News Desk"><i class="fas fa-newspaper"></i></span>
+      <span class="li" style="--i:1" data-label="Press"><i class="fas fa-pen-nib"></i></span>
+      <span class="li" style="--i:2" data-label="Publishers"><i class="fas fa-bullhorn"></i></span>
+    </div>
+    <div class="loader-title">Digital News <span>Association</span></div>
+    <div class="loader-sub">Ethical Digital Journalism</div>
+    <div class="loader-bar"><span></span></div>
+  </div>
 </div>
-<div class="course-bottom-shape">
-    <img src="./assets/images/course/course-bottom-shape.png" alt="course">
-</div>
-            <div class="container" id="memebrs">
-                <div class="section-header">
-                    <span class="category">Our Team</span>
-                    <h2 class="title"><span>Board Of  </span>Directors</h2>
-                </div>
-                <div class="row justify-content-center mb-30-none">
-                    <div class="col-lg-3 col-sm-6">
-                        <div class="instructor-item">
-                            <div class="instructor-thumb">
-                                <a href="#0"><img src="./assets/images/instructor/president.png" alt="president"></a>
-                            </div>
-                            <div class="instructor-content">
-                                <h6 class="title"><a href="#0">Justice Aravind S Pachhapure</a></h6>
-                                <span class="details">President</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6">
-                        <div class="instructor-item">
-                            <div class="instructor-thumb">
-                                <a href="#0"><img src="./assets/images/instructor/ratnakar.png" alt="instructor"></a>
-                            </div>
-                            <div class="instructor-content">
-                                <h6 class="title"><a href="#0">Ratnakar Goundi</a></h6>
-                                <span class="details">Vice-President</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6">
-                        <div class="instructor-item">
-                            <div class="instructor-thumb">
-                                <a href="#0"><img src="./assets/images/instructor/iqbal.png" alt="instructor"></a>
-                            </div>
-                            <div class="instructor-content">
-                                <h6 class="title"><a href="#0">Iqbal Jakati</a></h6>
-                                <span class="details">Spokesperson</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6">
-                        <div class="instructor-item">
-                            <div class="instructor-thumb">
-                                <a href="#0"><img src="./assets/images/instructor/krishna.png" alt="instructor"></a>
-                            </div>
-                            <div class="instructor-content">
-                                <h6 class="title"><a href="#0">Krishna Shinde</a></h6>
-                                <span class="details">Secretery</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
+<button id="go-top" aria-label="Scroll to top"><i class="fas fa-angle-up"></i></button>
 
+<!-- NAV / MASTHEAD -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-wrap"><img src="logo.png.png" alt="Digital News Association logo"></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#srb">The SRB</a></li>
+        <li><a href="#why">Why Join</a></li>
+        <li><a href="#compliance">Rules</a></li>
+        <li><a href="members.html">Members</a></li>
+        <li><a href="#team">Board</a></li>
+      </ul>
+      <a href="#apply" class="btn btn-primary nav-cta"><i class="fas fa-user"></i> Become a Member</a>
+      <div class="lang-switcher" id="lang-switcher">
+        <button class="lang-btn" id="lang-btn" aria-label="Select language"><i class="fas fa-globe"></i><span id="lang-current">EN</span><i class="fas fa-chevron-down lang-arrow"></i></button>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button class="lang-option active" data-lang="en" data-label="EN">English</button>
+          <button class="lang-option" data-lang="hi" data-label="HI">Hindi</button>
+          <button class="lang-option" data-lang="kn" data-label="KN">Kannada</button>
+          <button class="lang-option" data-lang="mr" data-label="MR">Marathi</button>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="index.html">Home</a>
+    <a href="#about">About</a>
+    <a href="#srb">The SRB</a>
+    <a href="#why">Why Join DNA</a>
+    <a href="#join-rules">Rules to Join</a>
+    <a href="#compliance">Know the Rules</a>
+    <a href="members.html">Members</a>
+    <a href="#team">Board of Directors</a>
+    <a href="#contact">Contact</a>
+    <a href="#apply" class="btn btn-primary" style="justify-content:center;">Become a Member</a>
+  </div>
+</nav>
 
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-emblem" src="emblem.svg" alt="" aria-hidden="true" onerror="this.style.display='none'">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-eyebrow"><span class="tricolor" aria-hidden="true"></span> India's Premier Digital Journalism Network</div>
+      <h1>Empowering <span>Digital Journalism</span> Across India</h1>
+      <p>The Digital News Association connects journalists, reporters and digital media professionals nationwide - providing resources, mentorship and a self-regulatory voice rooted in the values of a free and responsible Indian press.</p>
+      <div class="hero-actions">
+        <a href="#apply" class="btn btn-primary">Become a Member <i class="fas fa-arrow-right"></i></a>
+        <a href="#srb" class="btn btn-outline-dark">About the SRB</a>
+      </div>
+      <div class="hero-trust">
+        <span><i class="fas fa-circle-check"></i> Pan-India Network</span>
+        <span><i class="fas fa-circle-check"></i> Guided by IT Rules 2021</span>
+        <span><i class="fas fa-circle-check"></i> Ethical &amp; Independent</span>
+      </div>
+    </div>
+    <div class="hero-pillars">
+      <div class="pillar">
+        <div class="pillar-icon"><i class="fas fa-microphone-lines"></i></div>
+        <h6>A Voice</h6><p>Giving every digital journalist a platform and a say.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><i class="fas fa-mobile-screen-button"></i></div>
+        <h6>Mobile-First Media</h6><p>News built for the way India reads today - on the phone.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><i class="fas fa-globe"></i></div>
+        <h6>A Digital News World</h6><p>Connecting portals into one credible, accountable network.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <div class="container">
-                    <div class="section-header">
-                        
-                    </div>
-                    <div class="row justify-content-center mb-30-none">
-                        
-                        <div class="col-lg-3 col-sm-6">
-                            <div class="instructor-item">
-                                <div class="instructor-thumb">
-                                    <a href="#0"><img src="./assets/images/instructor/prasad.png" alt="instructor"></a>
-                                </div>
-                                <div class="instructor-content">
-                                    <h6 class="title"><a href="#0">Prasad Kambar</a></h6>
-                                    <span class="details">C.E.O</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6">
-                            <div class="instructor-item">
-                                <div class="instructor-thumb">
-                                    <a href="#0"><img src="./assets/images/instructor/mahadev.png" alt="instructor"></a>
-                                </div>
-                                <div class="instructor-content">
-                                    <h6 class="title"><a href="#0">Mahadev Pawar</a></h6>
-                                    <span class="details">Working committee Head</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6">
-                            <div class="instructor-item">
-                                <div class="instructor-thumb">
-                                    <a href="#0"><img src="./assets/images/instructor/deepak.png" alt="instructor"></a>
-                                </div>
-                                <div class="instructor-content">
-                                    <h6 class="title"><a href="#0">Deepak Sutar</a></h6>
-                                    <span class="details">Co-ordinator</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+<!-- STATS STRIP -->
+<section class="stats-strip" style="padding:0;">
+  <div class="container">
+    <div class="stat-block"><div class="num">21<span>+</span></div><div class="lbl">Member Portals</div></div>
+    <div class="stat-block"><div class="num">2020</div><div class="lbl">Established</div></div>
+    <div class="stat-block"><div class="num">365</div><div class="lbl">Days Support</div></div>
+    <div class="stat-block"><div class="num">3</div><div class="lbl">Tier Redressal</div></div>
+  </div>
+</section>
 
+<!-- FEATURES -->
+<section class="features" id="about">
+  <div class="container">
+    <div class="section-center">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title">Our <span>Special Features</span></h2>
+      <p class="section-subtitle">Everything you need to grow as a digital journalist and media professional in India's evolving news landscape.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-num">01</div><div class="feature-icon"><i class="fas fa-book-reader"></i></div><h6>Education Services</h6><p>Elevate your skills with specialized workshops and immersive training programs tailored for digital journalists.</p></div>
+      <div class="feature-card"><div class="feature-num">02</div><div class="feature-icon"><i class="fas fa-laptop-house"></i></div><h6>Online / Offline Classes</h6><p>Flexible learning - access both online and in-person classes to fit your schedule and learning style.</p></div>
+      <div class="feature-card"><div class="feature-num">03</div><div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div><h6>Expert Mentors</h6><p>Get guidance from seasoned industry professionals who help you navigate and grow in digital media.</p></div>
+      <div class="feature-card"><div class="feature-num">04</div><div class="feature-icon"><i class="fas fa-headset"></i></div><h6>Lifetime Support</h6><p>Ongoing support throughout your career journey - we stay with you long after the first handshake.</p></div>
+    </div>
+  </div>
+</section>
 
-
-            </div>
-        </section>
-        <!-- ~~~ Counter Section ~~~ -->
-        <section class="counter-section pt-120 pb-120 title-lay bg_img" data-img="./assets/images/counter/counter.gif" id="apply">
-            <div class="container">
-                <div class="d-flex flex-wrap justify-content-between align-items-center">
-                    <div class="odo-area">
-                        <div class="odo-wrap">
-                            <div class="odo-item">
-                                <div class="odo-in">
-                                    <div class="odo-head">
-                                        <h2 class="title odometer" data-odo="500">0</h2>
-                                        <h2 class="title">+</h2>
-                                    </div>
-                                    <h5 class="subtitle">Websites</h5>
-                                </div>
-                            </div>
-                            <div class="odo-item">
-                                <div class="odo-in">
-                                    <div class="odo-head">
-                                        <h2 class="title odometer" data-odo="850">0</h2>
-                                        <h2 class="title">k+</h2>
-                                    </div>
-                                    <h5 class="subtitle">Reporters</h5>
-                                </div>
-                            </div>
-                            <div class="odo-item">
-                                <div class="odo-in">
-                                    <div class="odo-head">
-                                        <h2 class="title odometer" data-odo="10">0</h2>
-                                        <h2 class="title">+</h2>
-                                    </div>
-                                    <h5 class="subtitle">States</h5>
-                                </div>
-                            </div>
-                            <div class="odo-item">
-                                <div class="odo-in">
-                                    <div class="odo-head">
-                                        <h2 class="title odometer" data-odo="6000">0</h2>
-                                        <h2 class="title">+</h2>
-                                    </div>
-                                    <h5 class="subtitle">Views</h5>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="apply-form-wrapper">
-                        <h5 class="title">Become Memeber</h5>
-                        <form class="apply-form">
-                            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdxM9gx31plXHkBDTAowfr4PTGAc9DUsPvqU9jrQ51SzmwBew/viewform?embedded=true" width="450" height="600" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- ~~~ Counter Section ~~~ -->
-
-
-        <!-- ~~~ Schedule Section ~~~ -->
-        <section class="schedule-section pt-120 pb-120 pos-rel">
-            <div class="schedule-left-shape">
-                <img src="./assets/images/course/course-top-shape.png" alt="digiatlnewsa">
-            </div>
-            <div class="schedule-right-shape">
-                <img src="./assets/images/course/course-bottom-shape.png" alt="digiatlnewsa">
-            </div>
-            <div class="container">
-                <div class="slider-header">
-                    <div class="section-header left-style">
-                        <span class="category">Team Portals</span>
-                        
-                    </div>
-                    <select class="select-bar">
-                        <option value="01">Urls of Portals</option>
-                        
-                    </select>
-                </div>
-                <div class="row mb-30-none">
-                    <div class="col-12">
-                        <div class="schedule-item">
-                            <div class="schedule-inner">
-                                <div class="author-area">
-                                    <div class="thumb">
-                                        <img src="./assets/images/schedule/panchayat.png" alt="schedule">
-                                    </div>
-                                    <div class="content">
-                                        <span class="title"></span>
-                                    </div>
-                                </div>
-                                <div class="content-area">
-                                   
-                                    <h5 class="title"><a href="#0">Panchayat Rajya Swarajya</a></h5>
-                                </div>
-                                <a href="#0" class="add-ticket"><i class="flaticon-add"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="schedule-item">
-                            <div class="schedule-inner">
-                                <div class="author-area">
-                                    <div class="thumb">
-                                        <img src="./assets/images/schedule/localview.png" alt="schedule">
-                                    </div>
-                                    <div class="content">
-                                        <span class="title"></span>
-                                    </div>
-                                </div>
-                                <div class="content-area">
-                                   
-                                    <h5 class="title"><a href="#0">localview</a></h5>
-                                </div>
-                                <a href="#0" class="add-ticket"><i class="flaticon-add"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="schedule-item">
-                            <div class="schedule-inner">
-                                <div class="author-area">
-                                    <div class="thumb not-rounded">
-                                        <img src="./assets/images/schedule/ittehad.png" alt="schedule">
-                                    </div>
-                                    <div class="content">
-                                        <span class="title"></span>
-                                    </div>
-                                </div>
-                                <div class="content-area">
-                                  
-                                    <h5 class="title"><a href="#0">Ittehad News</a></h5>
-                                </div>
-                                <a href="#0" class="add-ticket"><i class="flaticon-add"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="schedule-item">
-                            <div class="schedule-inner">
-                                <div class="author-area">
-                                    <div class="thumb">
-                                        <img src="./assets/images/schedule/dailyview.png" alt="schedule">
-                                    </div>
-                                    <div class="content">
-                                        <span class="title"></span>
-                                    </div>
-                                </div>
-                                <div class="content-area">
-                              
-                                    <h5 class="title"><a href="#0">Daily View</a></h5>
-                                </div>
-                                <a href="#0" class="add-ticket"><i class="flaticon-add"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="schedule-item">
-                            <div class="schedule-inner">
-                                <div class="author-area">
-                                    <div class="thumb">
-                                        <img src="./assets/images/schedule/dmedia.png" alt="schedule">
-                                    </div>
-                                    <div class="content">
-                                        <span class="title"></span>
-                                    </div>
-                                </div>
-                                <div class="content-area">
-                                  
-                                    <h5 class="title"><a href="#0">D Media</a></h5>
-                                </div>
-                                <a href="#0" class="add-ticket"><i class="flaticon-add"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                </div>
-            </div>
-        </section>
-        <!-- ~~~ Schedule Section ~~~ -->
-
-
-        <!-- ~~~ Instructor Section ~~~ -->
-        
-        <!-- ~~~ Instructor Section ~~~ -->
-
-        <!-- ~~~ Testimonial Section ~~~ -->
-        <section class="testimonial-section pb-120">
-            <div class="container">
-                <div class="slider-header">
-                    <div class="section-header left-style">
-                        <h2 class="title"><span>Our </span>Success Stories</h2>
-                    </div>
-                    <div class="slider-nav">
-                        <div class="testimoni-prev">
-                            <i class="fas fa-angle-left"></i>
-                        </div>
-                        <div class="testimoni-next active">
-                            <i class="fas fa-angle-right"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="m--15">
-                    <div class="testimonial-slider owl-theme owl-carousel">
-                        <div class="testimonial-item">
-                            <div class="rating-area">
-                                <div class="ratings cl-theme">
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                </div>
-                                <div class="quote">
-                                    "Best Services"
-                                </div>
-                            </div>
-                            <p>Aarav, a young journalist from Mumbai, joined our association to enhance his skills in digital journalism. Through our workshops and mentorship programs, he gained valuable insights and practical experience. Today, Aarav is making waves in the industry, covering impactful stories and earning recognition for his work.</p>
-                            <div class="clients">
-                                <div class="thumb">
-                                   
-                                </div>
-                                <div class="content">
-                                   
-                                </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="rating-area">
-                                <div class="ratings cl-theme">
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                </div>
-                                <div class="quote">
-                                    "Best Services"
-                                </div>
-                            </div>
-                            <p>Priya faced challenges as a woman breaking into the competitive digital news sector. With our support and resources, she honed her skills, networked with industry professionals, and overcame obstacles to achieve success. Today, Priya is a role model for aspiring journalists, inspiring others with her determination.</p>
-                            <div class="clients">
-                                <div class="thumb">
-                                  
-                                </div>
-                                <div class="content">
-                                   
-                                </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="rating-area">
-                                <div class="ratings cl-theme">
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                </div>
-                                <div class="quote">
-                                    "Best Services"
-                                </div>
-                            </div>
-                            <p>Rahul, an entrepreneur from Bengaluru, had a vision to revolutionize digital media in India. Through our association, he received mentorship, funding opportunities, and access to a supportive community. Today, Rahul's startup is thriving, offering innovative solutions and contributing to the growth of the Indian media industry.</p>
-                            <div class="clients">
-                                <div class="thumb">
-                                    
-                                </div>
-                                <div class="content">
-                                    
-                                </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="rating-area">
-                                <div class="ratings cl-theme">
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                </div>
-                                <div class="quote">
-                                    "Best Services"
-                                </div>
-                            </div>
-                            <p>Ravi,a budding journalist, joined our association seeking to enhance his skills in digital journalism. Through our workshops and mentorship programs, he gained invaluable insights and practical experience. Today, John is a respected digital journalist, covering impactful stories and making a difference in the media landscape.</p>
-                            <div class="clients">
-                                <div class="thumb">
-                                    
-                                </div>
-                                <div class="content">
-                                    
-                                </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="rating-area">
-                                <div class="ratings cl-theme">
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                </div>
-                                <div class="quote">
-                                    "Best Services"
-                                </div>
-                            </div>
-                            <p>Nadeem,faced challenges breaking into the competitive digital news sector. With our support and resources, she honed her skills, networked with industry professionals, and secured opportunities to showcase her talent. Now, Sarah is a trailblazer in the field, inspiring others with her success story and good life.</p>
-                            <div class="clients">
-                                <div class="thumb">
-                                 
-                                </div>
-                                <div class="content">
-                                    
-                                </div>
-                            </div>
-                        </div>
-                        <div class="testimonial-item">
-                            <div class="rating-area">
-                                <div class="ratings cl-theme">
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                    <span><i class="fas fa-star"></i></span>
-                                </div>
-                                <div class="quote">
-                                    "Best Services"
-                                </div>
-                            </div>
-                            <p>Praveen had a vision to revolutionize digital media but lacked the resources and guidance to bring it to fruition. Through our association, he received mentorship, funding opportunities, and access to a supportive community. Today, David's startup is thriving, offering innovative solutions and disrupting the industry.</p>
-                            <div class="clients">
-                                <div class="thumb">
-                                  
-                                </div>
-                                <div class="content">
-                                   
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- ~~~ Testimonial Section ~~~ -->
-
-
-        <!-- ~~~ Sponsor Section ~~~ -->
-       
-        <!-- ~~~ Sponsor Section ~~~ -->
-
-
-        <!-- ~~~ Footer Section ~~~ -->
-        <footer class="bg_img mt-80" data-img="./assets/images/footer/footer-bg.jpg">
-            <div class="footer-support">
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-4 col-md-6 col-sm-10">
-                            <div class="footer-support-item">
-                                <div class="icon">
-                                    <i class="flaticon-phone-call"></i>
-                                </div>
-                                <div class="content">
-                                    <h5 class="title">9008482471</h5>
-                                    <span class="info">Support Line</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-10">
-                            <div class="footer-support-item">
-                                <div class="icon">
-                                    <i class="flaticon-headphone"></i>
-                                </div>
-                                <div class="content">
-                                    <h5 class="title">Support Center</h5>
-                                    <span class="info">365 days full support</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-10">
-                            <div class="footer-support-item">
-                                <div class="icon">
-                                    <i class="flaticon-live"></i>
-                                </div>
-                                <div class="content">
-                                    <h5 class="title">Live Support</h5>
-                                    <span class="info">Write Online Now</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-section oh pos-rel">
-                <div class="course-top-shape">
-                    <img src="./assets/images/course/course-top-shape.png" alt="course">
-                </div>
-                <div class="course-bottom-shape">
-                    <img src="./assets/images/course/course-bottom-shape.png" alt="course">
-                </div>
-                <div class="container">
-                    <div class="footer-top">
-                        <div class="footer-area">
-                            <div class="footer-widget widget-link">
-                                <h5 class="title">Talk to Us</h5>
-                                <ul>
-                                    <li>
-                                        <a href="#0">About us</a>
-                                    </li>
-                                    <li>
-                                        <a href="#0">Registration</a>
-                                    </li>
-                                    <li>
-                                        <a href="#0">Blog</a>
-                                    </li>
-                                    <li>
-                                        <a href="#0">Events</a>
-                                    </li>
-                                    <li>
-                                        <a href="#0">Contact</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="footer-widget widget-link">
-                                <h5 class="title">Information</h5>
-                                <ul>
-                                    <li>
-                                        <a href="#0">Membership</a>
-                                    </li>
-                                    <li>
-                                        <a href="#0">Purchase guide</a>
-                                    </li>
-                                    <li>
-                                        <a href="#0">Privacy policy</a>
-                                    </li>
-                                    <li>
-                                        <a href="#0">Terms of service</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="footer-widget widget-link">
-                                <h5 class="title">Support</h5>
-                                <ul>
-                                    <li>
-                                        <a href="#0">Documentation</a>
-                                    </li>
-                                    <li>
-                                        <a href="#0">FAQs</a>
-                                    </li>
-                                    <li>
-                                        <a href="#0">Condition</a>
-                                    </li>
-                                    <li>
-                                        <a href="#0">Release Status</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="footer-widget widget-info">
-                                <h5 class="title">Contact Us</h5>
-                                <ul>
-                                    <li>
-                                        <div class="icon">
-                                            <i class="fas fa-map-marker-alt"></i>
-                                        </div>
-                                        <div class="content">
-                                            <span>Spb kings Mansion Double Road ShreeNagar Belagavi</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="icon">
-                                            <i class="fas fa-phone-alt"></i>
-                                        </div>
-                                        <div class="content">
-                                            <a href="Tel:9008482471">9008482471</a>
-                                            <a href="Tel:9353245103">9353245103</a>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="icon">
-                                            <i class="fas fa-envelope-open-text"></i>
-                                        </div>
-                                        <div class="content">
-                                            <a href="Mailto:contactus@digitalnewsassociation.com">contactus@digitalnewsassociation.com</a>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="footer-bottom">
-                        <div class="row align-items-center">
-                            <div class="col-md-8">
-                                <h5 class="title">Subscribe Newsletter</h5>
-                                <form class="footer-subscribe-form">
-                                    <input type="text" placeholder="Enter Your Email" name="email">
-                                    <button type="submit">Subscribe Now</button>
-                                </form>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="thumb">
-                                    <a href="">
-                                        <img src="./assets/images/logo/logo.webp" alt="footer">
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="copyright-area">
-                        <div class="left">
-                            <p>&copy; Copyright 2024. All Rights Reserved.</p>
-                        </div>
-                       
-                        <div class="right">
-                            <ul class="social-icons">
-                                <li>
-                                    <a href="#0"><i class="fab fa-facebook-f"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#0" class="active"><i class="fab fa-twitter"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#0"><i class="fab fa-instagram"></i></a>
-                                </li>
-                                <li>
-                                    <a href="#0"><i class="fab fa-linkedin-in"></i></a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="center">
-                        <p>Designed & Hosted By :- <a href="https://vcards.localview.in"><strong> Localview Tech Private Ltd</strongstrong></a></p>
-                   </div> 
-                </div>
-            </div>
-        </footer>
-        <!-- ~~~ Footer Section ~~~ -->
+<!-- SRB : SELF-REGULATORY BODY -->
+<section class="srb" id="srb">
+  <div class="container">
+    <div class="section-center">
+      <span class="section-label">Our Mandate</span>
+      <h2 class="section-title">About the <span>Self-Regulatory Body</span></h2>
+      <p class="section-subtitle">Under the IT Rules 2021, digital news publishers organise into independent Self-Regulatory Bodies (SRBs). The Digital News Association is one such body - the second tier that keeps the press accountable to its own code of ethics.</p>
     </div>
 
+    <div class="srb-grid">
+      <div class="srb-define">
+        <h3>What is a Self-Regulatory Body?</h3>
+        <p>A <strong>Self-Regulatory Body (SRB)</strong> is an independent, industry-led organisation of digital news publishers. It is the <strong>second tier</strong> of the three-tier grievance mechanism prescribed by the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.</p>
+        <p>When a complaint is not resolved by a publisher at Tier 1, the SRB hears the appeal. It ensures every member observes the <strong>Code of Ethics</strong> - accuracy, fairness, privacy and dignity - and issues guidance, advisories and, where needed, warnings or corrections.</p>
+        <p>As an SRB, the <strong>Digital News Association</strong> represents its member portals before the Ministry, defends responsible journalism, and shields ethical publishers from arbitrary action.</p>
 
-    <script src="./assets/js/jquery-3.6.0.min.js"></script>
-    
-    <script src="./assets/js/bootstrap.min.js"></script>
-    <script src="./assets/js/isotope.pkgd.min.js"></script>
-    <script src="./assets/js/magnific-popup.min.js"></script>
-    
-    <script src="./assets/js/odometer.min.js"></script>
-    <script src="./assets/js/viewport.jquery.js"></script>
-    <script src="./assets/js/nice-select.js"></script>
-    <script src="./assets/js/owl.min.js"></script>
-    <script src="./assets/js/main.js"></script>
+        <div class="srb-role">
+          <div class="srb-role-item"><i class="fas fa-shield-halved"></i><div><h6>Independent &amp; Industry-Led</h6><p>Run by the publishing community itself, not the government.</p></div></div>
+          <div class="srb-role-item"><i class="fas fa-gavel"></i><div><h6>Upholds the Code of Ethics</h6><p>Oversees journalistic conduct across all member portals.</p></div></div>
+          <div class="srb-role-item"><i class="fas fa-people-roof"></i><div><h6>Voice Before the Ministry</h6><p>Represents members in the Tier-3 oversight process.</p></div></div>
+        </div>
+      </div>
+
+      <div class="srb-functions">
+        <div class="srb-functions-head">
+          <h4>Functions of the SRB</h4>
+          <span>What the Digital News Association does for its members</span>
+        </div>
+        <div class="srb-func"><span class="srb-func-no">1</span><div><h6>Oversee the Code of Ethics</h6><p>Ensure member publishers adhere to journalistic standards of accuracy and fairness.</p></div></div>
+        <div class="srb-func"><span class="srb-func-no">2</span><div><h6>Hear &amp; Decide Appeals</h6><p>Address grievances escalated from a publisher's grievance officer at Tier 1.</p></div></div>
+        <div class="srb-func"><span class="srb-func-no">3</span><div><h6>Issue Guidance &amp; Advisories</h6><p>Provide guidelines, warnings, censure or directions to correct or remove content.</p></div></div>
+        <div class="srb-func"><span class="srb-func-no">4</span><div><h6>Register &amp; Support Members</h6><p>Onboard digital news portals and back them with training and recognition.</p></div></div>
+        <div class="srb-func"><span class="srb-func-no">5</span><div><h6>Liaise with the Government</h6><p>Refer unresolved matters to the Tier-3 oversight mechanism of the Ministry.</p></div></div>
+      </div>
+    </div>
+
+    <!-- How a complaint moves through the SRB -->
+    <div class="srb-steps">
+      <h3 class="srb-steps-head"><span class="gold-rule"></span>How a Complaint Moves Through the SRB</h3>
+      <div class="srb-steps-grid">
+        <div class="srb-step"><div class="srb-step-num">1</div><h6>Complaint Filed</h6><p>A reader raises a grievance with the publisher's grievance officer.</p></div>
+        <div class="srb-step"><div class="srb-step-num">2</div><h6>Escalation to SRB</h6><p>If unresolved in 15 days, the matter is appealed to the SRB - the DNA.</p></div>
+        <div class="srb-step"><div class="srb-step-num">3</div><h6>SRB Review</h6><p>The SRB examines the case against the Code of Ethics and issues guidance.</p></div>
+        <div class="srb-step"><div class="srb-step-num">4</div><h6>Oversight</h6><p>Any remaining grievance moves to the Ministry's Tier-3 oversight body.</p></div>
+      </div>
+
+      <div class="srb-note">
+        <i class="fas fa-circle-info"></i>
+        <p><strong>Why it matters:</strong> Self-regulation keeps the press free and accountable at the same time. By joining the DNA's SRB framework, member portals gain credibility, structured grievance handling, and a collective voice - without surrendering editorial independence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY JOIN DNA -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-center">
+      <span class="section-label">Why Join Us</span>
+      <h2 class="section-title">Why Join the <span>Digital News Association</span></h2>
+      <p class="section-subtitle">Membership is more than a badge - it gives your digital news portal credibility, protection and a collective voice in India's evolving media landscape.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-award"></i></div><h6>Credibility &amp; Recognition</h6><p>Stand out as a recognised member of a pan-India network of trusted digital news portals.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-stamp"></i></div><h6>Aligned with IT Rules 2021</h6><p>Operate within a proper self-regulatory framework built around the Digital Media Ethics Code.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-graduation-cap"></i></div><h6>Training &amp; Workshops</h6><p>Access exclusive online and offline workshops, courses and skill-building for digital journalists.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-id-badge"></i></div><h6>Press Credentials</h6><p>Earn recognition and press identity that helps you report with confidence on the ground.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-shield-halved"></i></div><h6>SRB Grievance Protection</h6><p>Benefit from structured, three-tier grievance handling that shields ethical publishers.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fas fa-bullhorn"></i></div><h6>A Collective Voice</h6><p>Be represented before authorities and the Ministry - stronger together than alone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="container">
+    <div class="section-center">
+      <span class="section-label">Our Team</span>
+      <h2 class="section-title">Board of <span>Directors</span></h2>
+      <p class="section-subtitle">The leaders guiding the Digital News Association's mission to empower journalism across India.</p>
+    </div>
+    <div class="president-banner">
+      <div class="president-photo"><img src="./assets/images/instructor/president.webp" alt="Justice Aravind S Pachhapure" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="president-photo-ph" style="display:none">J</div></div>
+      <div class="president-meta"><span class="role">President</span><h3>Justice Aravind S Pachhapure</h3><p>Leading the Digital News Association's commitment to a free, ethical and empowered Indian press.</p></div>
+    </div>
+    <div class="team-grid">
+      <div class="member-card"><img class="member-avatar" src="./assets/images/instructor/ratnakar.webp" alt="Ratnakar Goundi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="member-avatar-placeholder" style="display:none">R</div><h6>Ratnakar Goundi</h6><span class="role">Vice-President</span></div>
+      <div class="member-card"><img class="member-avatar" src="./assets/images/instructor/iqbal.webp" alt="Iqbal Jakati" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="member-avatar-placeholder" style="display:none">I</div><h6>Iqbal Jakati</h6><span class="role">Spokesperson</span></div>
+      <div class="member-card"><img class="member-avatar" src="./assets/images/instructor/krishna.webp" alt="Krishna Shinde" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="member-avatar-placeholder" style="display:none">K</div><h6>Krishna Shinde</h6><span class="role">Secretary</span></div>
+            <div class="member-card"><img class="member-avatar" src="./assets/images/instructor/deepak.webp" alt="Deepak Sutar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="member-avatar-placeholder" style="display:none">D</div><h6>Deepak Sutar</h6><span class="role">Co-ordinator</span></div>
+
+      <div class="member-card"><img class="member-avatar" src="./assets/images/instructor/mahadev.webp" alt="Mahadev Pawar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="member-avatar-placeholder" style="display:none">M</div><h6>Mahadev Pawar</h6><span class="role">Working Committee Head</span></div>
+      <div class="member-card"><img class="member-avatar" src="./assets/images/instructor/prasad.webp" alt="Prasad Kambar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="member-avatar-placeholder" style="display:none">P</div><h6>Prasad Kambar</h6><span class="role">Working Committee</span></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE / RULES -->
+<section class="compliance" id="compliance">
+  <div class="container">
+    <div class="section-center">
+      <span class="section-label">Know Your Rights &amp; Responsibilities</span>
+      <h2 class="section-title">Digital Media <span>Ethics &amp; Regulation</span></h2>
+      <p class="section-subtitle">Every digital news publisher in India operates under the IT (Intermediary Guidelines &amp; Digital Media Ethics Code) Rules, 2021. Understanding them protects you, your readers, and your credibility.</p>
+    </div>
+    <div class="compliance-cards">
+      <div class="compliance-card"><div class="compliance-icon"><i class="fas fa-scale-balanced"></i></div><h6>Code of Ethics</h6><p>Publishers of news and current affairs must observe journalistic conduct, accuracy, fairness, privacy and dignity.</p></div>
+      <div class="compliance-card"><div class="compliance-icon"><i class="fas fa-users"></i></div><h6>Who It Applies To</h6><p>Digital news portals, online news aggregators, and online curated content platforms publishing in India.</p></div>
+      <div class="compliance-card"><div class="compliance-icon"><i class="fas fa-user-shield"></i></div><h6>Grievance Officer</h6><p>Publishers must appoint a grievance officer in India, publish contact details, acknowledge complaints and resolve them on time.</p></div>
+    </div>
+    <h3 class="compliance-subhead"><span class="gold-rule"></span>The Three-Tier Grievance Redressal Mechanism</h3>
+    <div class="tier-flow">
+      <div class="tier-card"><div class="tier-num">Tier 1</div><h6>Self-Regulation by the Publisher</h6><p>The publisher's grievance officer receives and disposes of complaints within the prescribed time.</p></div>
+      <div class="tier-card"><div class="tier-num">Tier 2</div><h6>Self-Regulatory Body (SRB)</h6><p>An independent registered body - like the DNA - hears appeals and oversees the Code of Ethics.</p></div>
+      <div class="tier-card"><div class="tier-num">Tier 3</div><h6>Oversight by the Government</h6><p>The Ministry oversight mechanism acts as the final stage for unresolved grievances.</p></div>
+    </div>
+    <div class="compliance-source">
+      <div class="compliance-source-text"><i class="fas fa-landmark"></i><div><strong>Official Source - Ministry of Information &amp; Broadcasting</strong><span>Information is summarised for educational purposes. Always refer to the Ministry for the authoritative text.</span></div></div>
+      <a href="https://mib.gov.in/en/ministry/our-wings/digital-media" target="_blank" rel="noopener" class="btn btn-outline-dark">Visit MIB Digital Media <i class="fas fa-arrow-up-right-from-square"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="membership" id="apply">
+  <div class="container">
+    <div class="membership-inner">
+      <div class="membership-copy" id="join-rules">
+        <span class="section-label">Rules to Join</span>
+        <h2>Rules &amp; Eligibility to Join DNA</h2>
+        <p>Membership is open to genuine digital news portals and working journalists who commit to ethical, lawful and responsible journalism. To join the Digital News Association, you should meet the following criteria:</p>
+        <div class="perk-list">
+          <div class="perk-item"><i class="fas fa-circle-check"></i><span>Run or represent a genuine digital news portal, or be a working journalist / reporter.</span></div>
+          <div class="perk-item"><i class="fas fa-circle-check"></i><span>Publish original, lawful and responsible news content.</span></div>
+          <div class="perk-item"><i class="fas fa-circle-check"></i><span>Agree to abide by the Code of Ethics under the IT Rules 2021.</span></div>
+          <div class="perk-item"><i class="fas fa-circle-check"></i><span>Appoint, or be willing to appoint, a grievance officer for your portal.</span></div>
+          <div class="perk-item"><i class="fas fa-circle-check"></i><span>Provide valid identity proof and verifiable portal / website details.</span></div>
+          <div class="perk-item"><i class="fas fa-circle-check"></i><span>No history of fake, defamatory or unlawful publishing.</span></div>
+        </div>
+        <div class="join-steps">
+          <div class="join-step"><span>1</span><div><h6>Apply</h6><p>Fill the membership form alongside.</p></div></div>
+          <div class="join-step"><span>2</span><div><h6>Verification</h6><p>Our team reviews your details.</p></div></div>
+          <div class="join-step"><span>3</span><div><h6>Welcome</h6><p>Get approved and onboarded.</p></div></div>
+        </div>
+      </div>
+      <div class="membership-form">
+        <div class="form-card">
+          <div class="form-card-head"><div class="form-card-icon"><i class="fas fa-id-card"></i></div><div class="form-card-title"><h4>Membership Application</h4><span><i class="fas fa-clock"></i> Takes about 2 minutes - 100% secure</span></div></div>
+          <div class="form-card-body"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdxM9gx31plXHkBDTAowfr4PTGAc9DUsPvqU9jrQ51SzmwBew/viewform?embedded=true" title="Membership Application Form" loading="lazy">Loading...</iframe></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" style="background-image: url('footer-bg.jpg.jpeg'); background-size: cover; background-position: center; position: relative;">
+  <div style="position:absolute; inset:0; background: rgba(12,10,8,.94); z-index:0;"></div>
+  <div style="position:relative; z-index:1;">
+    <div class="footer-support-bar">
+      <div class="support-item"><div class="support-icon"><i class="fas fa-phone-alt"></i></div><div><h6>9008482471</h6><span>Support Line</span></div></div>
+      <div class="support-item"><div class="support-icon"><i class="fas fa-headset"></i></div><div><h6>Support Center</h6><span>365 days full support</span></div></div>
+      <div class="support-item"><div class="support-icon"><i class="fas fa-comments"></i></div><div><h6>Live Support</h6><span>Write to us online</span></div></div>
+    </div>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-col"><h5>Digital News Association</h5><img src="dna.png.webp" alt="DNA Logo" style="width:100px; margin-bottom:16px; border-radius:8px;"><p class="footer-brand-text">A self-regulatory body empowering digital journalism across India. Building a stronger, more connected and accountable media community since 2020.</p><div class="social-links"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+        <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="#about">About Us</a></li><li><a href="#srb">The SRB</a></li><li><a href="#why">Why Join DNA</a></li><li><a href="#join-rules">Rules to Join</a></li><li><a href="members.html">Member Portals</a></li><li><a href="#team">Board of Directors</a></li></ul></div>
+        <div class="footer-col"><h5>Information</h5><ul><li><a href="#srb">Self-Regulatory Body</a></li><li><a href="#compliance">Digital Media Rules &amp; Ethics</a></li><li><a href="https://mib.gov.in/en/ministry/our-wings/digital-media" target="_blank" rel="noopener">IT Rules 2021 (MIB)</a></li><li><a href="#apply">Become a Member</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
+        <div class="footer-col"><h5>Contact Us</h5><ul><li><i class="fas fa-map-marker-alt"></i><span>Azad Nagar, Belagavi, Karnataka 590016</span></li><li><i class="fas fa-phone-alt"></i><a href="tel:9008482471">9008482471</a></li><li><i class="fas fa-phone-alt"></i><a href="tel:9353245103">9353245103</a></li><li><i class="fas fa-envelope"></i><a href="mailto:contactus@digitalnewsassociation.com" style="font-size:12px; word-break:break-all;">contactus@digitalnewsassociation.com</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p class="footer-copy">&copy; 2026 Digital News Association. All Rights Reserved.</p><p class="footer-copy">Designed &amp; Hosted by <a href="https://localview.in" target="_blank" rel="noopener">Localview Tech Private Ltd</a></p></div>
+    </div>
+  </div>
+</footer>
+
+<div id="google_translate_element" style="display:none"></div>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateInit"></script>
+<script src="animations.js"></script>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const drawer = document.getElementById('mobile-drawer');
+  hamburger.addEventListener('click', () => drawer.classList.toggle('open'));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+  const goTop = document.getElementById('go-top');
+  window.addEventListener('scroll', () => goTop.classList.toggle('visible', window.scrollY > 300));
+  goTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  function googleTranslateInit() { new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'en,hi,kn,mr', autoDisplay: false }, 'google_translate_element'); }
+  const langBtn = document.getElementById('lang-btn');
+  const langDropdown = document.getElementById('lang-dropdown');
+  const langCurrent = document.getElementById('lang-current');
+  langBtn.addEventListener('click', (e) => { e.stopPropagation(); langDropdown.classList.toggle('open'); langBtn.classList.toggle('active'); });
+  document.addEventListener('click', () => { langDropdown.classList.remove('open'); langBtn.classList.remove('active'); });
+  document.querySelectorAll('.lang-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const lang = opt.dataset.lang;
+      document.querySelectorAll('.lang-option').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      langCurrent.textContent = opt.dataset.label;
+      langDropdown.classList.remove('open');
+      langBtn.classList.remove('active');
+      const select = document.querySelector('.goog-te-combo');
+      if (select) { select.value = lang; select.dispatchEvent(new Event('change')); }
+    });
+  });
+</script>
 </body>
-
 </html>
+
+
