@@ -5,25 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in | Digital News Association</title>
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/dna-admin.css">
   <script src="/admin.js" type="module"></script>
+  <script src="/dna-sign-in.js" type="module"></script>
 </head>
-<body>
+<body class="sign-in-body">
   <header class="admin-header"><div class="container admin-row">
     <a class="logo-wrap" href="/"><img src="/logo.png.png" alt="Digital News Association"></a>
     <a class="btn btn-outline-dark" href="/news">Back to News</a>
   </div></header>
   <main class="container admin-main" id="account">
-    <h1 class="section-title">News administration</h1>
-    <p>Sign in with your existing administrator account.</p>
-    <div class="admin-grid">
+    <div class="admin-grid sign-in-shell">
+      <div class="sign-in-brand">
+        <h1 class="section-title">News administration</h1>
+        <p>Sign in with your existing administrator account.</p>
+      </div>
       <section class="admin-card">
         <h2>Sign in</h2>
         <form id="sign-in" method="post">
           <label>Email <input name="email" type="email" required autocomplete="username" maxlength="254"></label>
-          <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+                    <div class="sign-in-password">
+            <label for="admin-password">Password <input id="admin-password" name="password" type="password" required autocomplete="current-password"></label>
+            <button type="button" class="btn btn-outline-dark" data-password-visibility aria-controls="admin-password" aria-label="Show password" aria-pressed="false" hidden>Show</button>
+          </div>
+          <!-- admin-recaptcha -->
           <button class="btn btn-primary">Sign in</button>
           <p class="admin-status" role="status"></p>
         </form>

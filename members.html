@@ -1,14 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Members | Digital News Association</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 
   <!-- ===== SEO ===== -->
@@ -37,14 +34,7 @@
     "name": "Members | Digital News Association",
     "url": "https://digitalnewsassociation.com/members",
     "description": "Registered member news portals of the Digital News Association.",
-    "isPartOf": { "@type": "WebSite", "name": "Digital News Association", "url": "https://digitalnewsassociation.com/" },
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://digitalnewsassociation.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Members", "item": "https://digitalnewsassociation.com/members" }
-      ]
-    }
+    "isPartOf": { "@type": "WebSite", "name": "Digital News Association", "url": "https://digitalnewsassociation.com/" }
   }
   </script>
 </head>
@@ -54,8 +44,8 @@
 <div id="page-loader">
   <div class="loader-box">
     <div class="loader-icons">
-      <span class="li" style="--i:0" data-label="Voice"><i class="fas fa-microphone-lines"></i></span>
-      <span class="li" style="--i:1" data-label="Mobile"><i class="fas fa-mobile-screen-button"></i></span>
+      <span class="li" style="--i:0" data-label="Voice"><i class="fas fa-microphone-alt"></i></span>
+      <span class="li" style="--i:1" data-label="Mobile"><i class="fas fa-mobile-alt"></i></span>
       <span class="li" style="--i:2" data-label="Digital World"><i class="fas fa-globe"></i></span>
     </div>
     <div class="loader-title">Digital News <span>Association</span></div>
@@ -80,26 +70,20 @@
         <li><a href="index.html#why">Why Join</a></li>
         <li><a href="members.html" class="active">Members</a></li>
         <li><a href="index.html#team">Board</a></li>
+        <li><a href="news.html">News</a></li>
         <li><a href="index.html#compliance">Rules</a></li>
       </ul>
       <a href="index.html#apply" class="btn btn-primary nav-cta">
         <i class="fas fa-user"></i> Become a Member
       </a>
 
-      <!-- Language Switcher -->
-      <div class="lang-switcher" id="lang-switcher">
-        <button class="lang-btn" id="lang-btn" aria-label="Select language">
-          <i class="fas fa-globe"></i>
-          <span id="lang-current">EN</span>
-          <i class="fas fa-chevron-down lang-arrow"></i>
-        </button>
-        <div class="lang-dropdown" id="lang-dropdown">
-          <button class="lang-option active" data-lang="en" data-label="EN">English</button>
-          <button class="lang-option" data-lang="hi" data-label="HI">Hindi</button>
-          <button class="lang-option" data-lang="kn" data-label="KN">Kannada</button>
-          <button class="lang-option" data-lang="mr" data-label="MR">Marathi</button>
-        </div>
-      </div>
+      <label class="site-language-control">
+        <i class="fas fa-globe" aria-hidden="true"></i>
+        <span id="site-language-code" aria-hidden="true">Original</span>
+        <select id="site-language" aria-label="Website language" title="Website language">
+          <option value="">Original language</option>
+        </select>
+      </label>
 
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -113,6 +97,7 @@
     <a href="index.html#why">Why Join DNA</a>
     <a href="members.html">Members</a>
     <a href="index.html#team">Board of Directors</a>
+    <a href="news.html">News</a>
     <a href="index.html#compliance">Rules</a>
     <a href="index.html#contact">Contact</a>
     <a href="index.html#apply" class="btn btn-primary" style="justify-content:center;">Become a Member</a>
@@ -123,11 +108,6 @@
 <div class="page-hero">
   <div class="container">
     <div class="page-hero-inner">
-      <div class="breadcrumb">
-        <a href="index.html">Home</a>
-        <i class="fas fa-chevron-right"></i>
-        <span>Members</span>
-      </div>
       <h1>Registered <span>Members</span></h1>
     </div>
   </div>
@@ -284,7 +264,7 @@
     </div>
     <div class="support-item">
       <div class="support-icon"><i class="fas fa-comments"></i></div>
-      <div><h6>Live Support</h6><span>Write to us online</span></div>
+      <div><h6>Live Support</h6><a href="/contact">Write to us online</a></div>
     </div>
   </div>
   <div class="container">
@@ -335,9 +315,6 @@
   </div>
 </footer>
 
-<!-- Google Translate -->
-<div id="google_translate_element" style="display:none"></div>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateInit"></script>
 
 <script src="animations.js"></script>
 <script>
@@ -352,30 +329,6 @@
   window.addEventListener('scroll', () => goTop.classList.toggle('visible', window.scrollY > 300));
   goTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-  function googleTranslateInit() {
-    new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'en,hi,kn,mr', autoDisplay: false }, 'google_translate_element');
-  }
-
-  const langBtn = document.getElementById('lang-btn');
-  const langDropdown = document.getElementById('lang-dropdown');
-  const langCurrent = document.getElementById('lang-current');
-
-  langBtn.addEventListener('click', (e) => { e.stopPropagation(); langDropdown.classList.toggle('open'); langBtn.classList.toggle('active'); });
-  document.addEventListener('click', () => { langDropdown.classList.remove('open'); langBtn.classList.remove('active'); });
-
-  document.querySelectorAll('.lang-option').forEach(opt => {
-    opt.addEventListener('click', () => {
-      const lang = opt.dataset.lang;
-      document.querySelectorAll('.lang-option').forEach(o => o.classList.remove('active'));
-      opt.classList.add('active');
-      langCurrent.textContent = opt.dataset.label;
-      langDropdown.classList.remove('open');
-      langBtn.classList.remove('active');
-      const select = document.querySelector('.goog-te-combo');
-      if (select) { select.value = lang; select.dispatchEvent(new Event('change')); }
-    });
-  });
-
   // Live search filter
   function filterMembers() {
     const q = document.getElementById('search-input').value.toLowerCase();
@@ -386,11 +339,14 @@
       row.style.display = match ? '' : 'none';
       if (match) visible++;
     });
-    document.getElementById('members-count').textContent =
-      `Showing ${visible} member${visible !== 1 ? 's' : ''}`;
+    const count = document.getElementById('members-count');
+    count.textContent = count.dataset.countTemplate
+      ? count.dataset.countTemplate.replace(':count', new Intl.NumberFormat('kn-IN').format(visible))
+      : `Showing ${visible} member${visible !== 1 ? 's' : ''}`;
   }
 </script>
 
+<script type="module" src="/site-language.mjs"></script>
 </body>
 </html>
 

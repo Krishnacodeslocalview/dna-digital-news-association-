@@ -46,11 +46,98 @@ function submitForm(form, handler) {
 function accountPage() {
   const signIn = document.getElementById('sign-in');
   const register = document.getElementById('register');
-  if (new URLSearchParams(location.search).get('passwordChanged') === '1') {
-    signIn.querySelector('[role="status"]').textContent = 'Password changed. Sign in with your new password.';
+  const addition = signIn.querySelector('[data-login-addition]');
+  const refreshAdditionButton = signIn.querySelector('[data-refresh-addition]');
+  const captcha = signIn.querySelector('[data-admin-recaptcha]');
+  const status = signIn.querySelector('[role="status"]');
+  const button = signIn.querySelector('button[type="submit"], button:not([type])');
+  const laravel = document.querySelector('meta[name="dna-backend"][content="laravel"]');
+  const passwordChanged = new URLSearchParams(location.search).get('passwordChanged') === '1';
+  const readyMessage = passwordChanged ? 'Password changed. Sign in with your new password.' : '';
+  let widgetId;
+
+  if (laravel && !captcha && !addition) return;
+
+  async function refreshAddition() {
+    const { question } = await api('/admin/login/challenge');
+    addition.textContent = question;
+    signIn.elements.addition_answer.value = '';
+  }
+
+  refreshAdditionButton?.addEventListener('click', async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    refreshAdditionButton.disabled = true;
+    try {
+      await refreshAddition();
+      status.textContent = '';
+      signIn.elements.addition_answer.focus();
+    } catch {
+      status.textContent = 'Could not refresh the question. Try again.';
+    } finally {
+      button.disabled = false;
+      refreshAdditionButton.disabled = false;
+    }
+  });
+
+  if (captcha) {
+    const loadError = 'reCAPTCHA could not load. Reload the page and try again.';
+    const showLoadError = () => {
+      window.clearTimeout(loadTimer);
+      if (widgetId === undefined) status.textContent = loadError;
+    };
+    const loadTimer = window.setTimeout(showLoadError, 12000);
+
+    window.dnaRenderRecaptcha = () => {
+      if (widgetId !== undefined) return;
+      window.clearTimeout(loadTimer);
+      try {
+        widgetId = window.grecaptcha.render(captcha, {
+          sitekey: captcha.dataset.sitekey,
+          size: captcha.clientWidth < 304 ? 'compact' : 'normal',
+          callback: () => { status.textContent = ''; },
+          'expired-callback': () => {
+            status.textContent = 'The reCAPTCHA expired. Complete it again.';
+          },
+          'error-callback': () => {
+            status.textContent = 'reCAPTCHA could not connect. Reload the page and try again.';
+          },
+        });
+        button.disabled = false;
+        status.textContent = readyMessage;
+      } catch {
+        showLoadError();
+      }
+    };
+
+    const script = document.createElement('script');
+    script.src = 'https://www.google.com/recaptcha/api.js?onload=dnaRenderRecaptcha&render=explicit';
+    script.async = true;
+    script.addEventListener('error', showLoadError, { once: true });
+    document.head.append(script);
+  } else {
+    status.textContent = readyMessage;
   }
   submitForm(signIn, async data => {
-    const { user } = await api('/api/auth/login', { method: 'POST', data: Object.fromEntries(data) });
+    if (captcha && !data.get('g-recaptcha-response')) {
+      throw new Error('Complete the reCAPTCHA checkbox before signing in.');
+    }
+
+    let user;
+    try {
+      ({ user } = await api('/api/auth/login', { method: 'POST', data: Object.fromEntries(data) }));
+    } catch (error) {
+      if (widgetId !== undefined) window.grecaptcha.reset(widgetId);
+      if (addition) {
+        signIn.elements.addition_answer.value = '';
+        try {
+          await refreshAddition();
+        } catch {
+          throw new Error(error.message + ' Reload the page for a new addition question.');
+        }
+      }
+      throw error;
+    }
     signIn.reset();
     if (user.role === 'admin') {
       location.assign('/admin');
@@ -91,6 +178,7 @@ function dashboardPage() {
   const profile = byId('profile');
   const search = byId('article-search');
   const filter = byId('article-filter');
+  const categoryFilter = byId('article-category-filter');
   const sort = byId('article-sort');
   const toast = byId('toast');
   const editorLanguage = byId('editor-language');
@@ -208,7 +296,8 @@ function dashboardPage() {
     article.elements.content.value = row?.content ?? '';
     byId('editor-heading').textContent = row ? 'Edit Article' : 'Add New Article';
     byId('article-author').textContent = row?.author || adminName || 'Current administrator';
-    byId('article-state').textContent = row?.status === 'published' ? 'Currently published' : 'Draft';
+    byId('article-state').textContent = row?.status === 'published' ? 'Currently published'
+      : row?.status === 'scheduled' ? 'Scheduled for publication' : 'Draft';
     article.querySelector('[role="status"]').textContent = '';
     updateImage();
     updateCachedLanguages();
@@ -365,9 +454,12 @@ function dashboardPage() {
       return;
     }
     const published = rows.filter(item => item.status === 'published');
+    const drafts = rows.filter(item => item.status === 'draft');
+    const scheduled = rows.filter(item => item.status === 'scheduled');
     byId('total-articles').textContent = rows.length;
     byId('published-articles').textContent = published.length;
-    byId('draft-articles').textContent = rows.length - published.length;
+    byId('draft-articles').textContent = drafts.length;
+    byId('scheduled-articles').textContent = scheduled.length;
     const weekAgo = Date.now() - 7 * 86400000;
     byId('updated-articles').textContent = rows.filter(item => Date.parse(item.updatedAt) >= weekAgo).length;
     renderSummary(byId('recent-activity'), rows, 'updatedAt', 'No article activity yet.');
@@ -381,6 +473,7 @@ function dashboardPage() {
     body.replaceChildren();
     const query = search.value.trim().toLowerCase();
     const filtered = rows.filter(item => (!filter.value || item.status === filter.value)
+      && (!categoryFilter.value || String(item.categoryId ?? '') === categoryFilter.value)
       && (item.title.toLowerCase().includes(query) || item.author.toLowerCase().includes(query)))
       .sort((a, b) => (sort.value === 'oldest' ? 1 : -1)
         * (Date.parse(a.publishedAt || a.createdAt) - Date.parse(b.publishedAt || b.createdAt) || a.id - b.id));
@@ -411,16 +504,17 @@ function dashboardPage() {
       const published = element('td', dateLabel(item.publishedAt));
       published.dataset.label = 'Published';
       const badge = element('td');
-      badge.append(element('span', item.status === 'published' ? 'Published' : 'Draft', 'article-badge ' + item.status));
+      badge.append(element('span', item.status[0].toUpperCase() + item.status.slice(1), 'article-badge ' + item.status));
       const actions = element('td');
       const buttons = element('div', undefined, 'table-actions');
       const edit = actionButton('Edit', () => editArticle(item));
-      const publish = actionButton(item.status === 'published' ? 'Unpublish' : 'Publish', async () => {
+      const publish = actionButton(item.status === 'published' ? 'Unpublish' : item.status === 'scheduled' ? 'Publish now' : 'Publish', async () => {
         const status = item.status === 'published' ? 'draft' : 'published';
         const result = await api('/api/news/' + item.id, { method: 'PUT', data: { status } });
         if (editing?.id === item.id) {
           editing = result;
-          byId('article-state').textContent = status === 'published' ? 'Currently published' : 'Draft';
+          byId('article-state').textContent = status === 'published' ? 'Currently published'
+            : result.status === 'scheduled' ? 'Scheduled for publication' : 'Draft';
         }
         await loadArticles();
         return status === 'published' ? 'Article published.' : 'Article unpublished.';
@@ -438,8 +532,27 @@ function dashboardPage() {
       body.append(row);
     }
     status.classList.toggle('skeleton', !loaded && !loadError);
-    status.textContent = loadError || (!loaded ? 'Loading articles…' : filtered.length ? ''
-      : rows.length ? 'No articles match your search and filters.' : 'No articles yet. Create an article to get started.');
+    status.textContent = loadError || (!loaded ? 'Loading articles…' : '');
+    const emptyState = byId('article-empty-state');
+    const emptyTitle = byId('article-empty-title');
+    const emptyMessage = byId('article-empty-message');
+    const emptyIcon = byId('article-empty-icon');
+    const emptyAction = byId('article-empty-action');
+    const noResults = loaded && !loadError && filtered.length === 0;
+    emptyState.hidden = !noResults;
+    if (noResults && rows.length) {
+      emptyIcon.className = 'fas fa-search';
+      emptyTitle.textContent = 'No articles match your search and filters';
+      emptyMessage.textContent = 'Try a different search or filter, or clear the current filters.';
+      emptyAction.href = '#manage-news';
+      emptyAction.textContent = 'Clear filters';
+    } else if (noResults) {
+      emptyIcon.className = 'fas fa-newspaper';
+      emptyTitle.textContent = 'No articles yet';
+      emptyMessage.textContent = 'Create your first article to get started.';
+      emptyAction.href = '#editor';
+      emptyAction.textContent = 'Create first article';
+    }
     byId('news-table-wrap').hidden = !filtered.length;
     byId('pagination').hidden = !filtered.length;
     byId('page-status').textContent = filtered.length ? (first + 1) + '–' + Math.min(first + perPage, filtered.length) + ' of ' + filtered.length + ' articles' : '';
@@ -460,8 +573,30 @@ function dashboardPage() {
     renderTable();
   }
 
+  async function loadCategories() {
+    try {
+      const categories = await api('/api/news-categories');
+      categoryFilter.replaceChildren(new Option('All categories', ''), ...categories.map(category => new Option(category.name, category.id)));
+    } catch (error) {
+      notify('Categories could not be loaded: ' + error.message, true);
+    }
+  }
+
   search.addEventListener('input', () => { page = 1; renderTable(); });
   sort.addEventListener('change', () => { page = 1; renderTable(); });
+  categoryFilter.addEventListener('change', () => { page = 1; renderTable(); });
+  byId('article-empty-action').addEventListener('click', event => {
+    if (!rows.length) return;
+    event.preventDefault();
+    search.value = '';
+    filter.value = '';
+    categoryFilter.value = '';
+    sort.value = 'newest';
+    page = 1;
+    history.replaceState(null, '', '#manage-news');
+    navigate();
+    renderTable();
+  });
   filter.addEventListener('change', () => {
     const view = { published: 'published', draft: 'drafts' }[filter.value] || 'manage-news';
     history.replaceState(null, '', '#' + view);
@@ -601,6 +736,7 @@ function dashboardPage() {
   openEditor(null);
   navigate();
   loadArticles();
+  loadCategories();
   loadUsers();
   api('/api/admin/profile').then(showProfile).catch(error => notify(error.message, true));
 }

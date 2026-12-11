@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Members | Digital News Association</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -33,6 +31,7 @@
         <li><a href="index.html#about">About Us</a></li>
         <li><a href="members.html" class="active">Members</a></li>
         <li><a href="index.html#team">Board</a></li>
+        <li><a href="news.html">News</a></li>
         <li><a href="index.html#portals">Portals</a></li>
         <li><a href="index.html#stories">Stories</a></li>
         <li><a href="index.html#contact">Contact</a></li>
@@ -40,6 +39,13 @@
       <a href="index.html#apply" class="btn btn-primary nav-cta">
         <i class="fas fa-user"></i> Become a Member
       </a>
+      <label class="site-language-control">
+        <i class="fas fa-globe" aria-hidden="true"></i>
+        <span id="site-language-code" aria-hidden="true">Original</span>
+        <select id="site-language" aria-label="Website language" title="Website language">
+          <option value="">Original language</option>
+        </select>
+      </label>
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
@@ -50,6 +56,7 @@
     <a href="index.html#about">About Us</a>
     <a href="members.html">Members</a>
     <a href="index.html#team">Board of Directors</a>
+    <a href="news.html">News</a>
     <a href="index.html#portals">Portals</a>
     <a href="index.html#stories">Success Stories</a>
     <a href="index.html#contact">Contact</a>
@@ -222,7 +229,7 @@
     </div>
     <div class="support-item">
       <div class="support-icon"><i class="fas fa-comments"></i></div>
-      <div><h6>Live Support</h6><span>Write to us online</span></div>
+      <div><h6>Live Support</h6><a href="/contact">Write to us online</a></div>
     </div>
   </div>
   <div class="container">
@@ -300,10 +307,13 @@
       row.style.display = match ? '' : 'none';
       if (match) visible++;
     });
-    document.getElementById('members-count').textContent =
-      `Showing ${visible} member${visible !== 1 ? 's' : ''}`;
+    const count = document.getElementById('members-count');
+    count.textContent = count.dataset.countTemplate
+      ? count.dataset.countTemplate.replace(':count', new Intl.NumberFormat('kn-IN').format(visible))
+      : `Showing ${visible} member${visible !== 1 ? 's' : ''}`;
   }
 </script>
 
+<script type="module" src="/site-language.mjs"></script>
 </body>
 </html>

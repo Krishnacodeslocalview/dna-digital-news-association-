@@ -1,0 +1,44 @@
+.dna-language-picker { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem; font-size: .88rem; }
+.dna-language-picker label { display: grid; gap: .2rem; }
+.dna-language-picker select, .dna-language-picker button { padding: .3rem .45rem; border: 1px solid #98aabc; border-radius: .3rem; font: inherit; color: #17273f; background: #fff; }
+.dna-language-picker button { cursor: pointer; }
+.mobile-drawer .dna-language-picker { margin-block: .75rem; }
+@media (max-width: 900px) {
+    .nav-inner > .dna-language-picker { display: none; }
+}
+@media (max-width: 1180px) {
+    .localized-nav .nav-inner > .dna-language-picker { display: none; }
+}
+.dna-language-picker :is(select, button):focus-visible { outline: 2px solid #174784; outline-offset: 2px; }
+.dna-news-card-body [dir=auto], .dna-contact-form textarea[dir] { text-align: start; }
+.members-table thead th { text-align: start; }
+@media (max-width: 35rem) {
+    .members-table-wrap .members-table { min-width: 0; table-layout: fixed; }
+    .members-table-wrap .members-table :is(th, td) { padding: .55rem .4rem; overflow-wrap: anywhere; white-space: normal; }
+    .members-table-wrap .members-table th:first-child { width: 2rem; }
+    .members-table-wrap .portal-link { display: inline; overflow-wrap: anywhere; }
+}
+.dna-language-notice { margin: 0; padding: .65rem 1rem; background: #edf3fa; color: #17273f; text-align: start; }
+html[dir=rtl] .dna-news-container, html[dir=rtl] .mobile-drawer { text-align: start; }
+html[dir=rtl] input[type=email], html[dir=rtl] input[type=tel] { direction: ltr; text-align: start; }
+html[lang=te] body { font-family: "Noto Sans Telugu", "Nirmala UI", Gautami, sans-serif; }
+html[lang=hi] body, html[lang=mr] body { font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, sans-serif; }
+html[lang=ta] body { font-family: "Noto Sans Tamil", "Nirmala UI", Latha, sans-serif; }
+html[lang=kn] body { font-family: "Noto Sans Kannada", "Nirmala UI", Tunga, sans-serif; }
+html[lang=ml] body { font-family: "Noto Sans Malayalam", "Nirmala UI", Kartika, sans-serif; }
+html[lang=bn] body { font-family: "Noto Sans Bengali", "Nirmala UI", Vrinda, sans-serif; }
+html[lang=ur] body { font-family: "Noto Naskh Arabic", "Urdu Typesetting", "Nirmala UI", sans-serif; }
+html[lang=gu] body { font-family: "Noto Sans Gujarati", "Nirmala UI", Shruti, sans-serif; }
+html:not([lang=en]) :is(h1,h2,h3,h4,h5,h6,input,select,button,textarea) { font-family: inherit; }
+
+html[lang="kn"] {
+    --font-body: "Noto Sans Kannada", "Nirmala UI", Tunga, sans-serif;
+    --font-display: var(--font-body);
+    --font-serif: var(--font-body);
+}
+html[lang="kn"] :is(main, .hero h1, .section-title, .dna-news-content) { line-height: 1.55; }
+html[lang="kn"] :is(.nav-links a, .dna-news-masthead nav.dna-main-nav > a, .nav-cta, .dna-listing-join) {
+    font-family: var(--font-body);
+    font-size: .78rem;
+    line-height: 1.32;
+}

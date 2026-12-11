@@ -55,6 +55,7 @@
             <div><i class="fas fa-newspaper" aria-hidden="true"></i><dt>Total articles</dt><dd id="total-articles">&mdash;</dd></div>
             <div><i class="fas fa-check-circle" aria-hidden="true"></i><dt>Published articles</dt><dd id="published-articles">&mdash;</dd></div>
             <div><i class="fas fa-file-alt" aria-hidden="true"></i><dt>Draft articles</dt><dd id="draft-articles">&mdash;</dd></div>
+            <div><i class="fas fa-clock" aria-hidden="true"></i><dt>Scheduled articles</dt><dd id="scheduled-articles">&mdash;</dd></div>
             <div><i class="fas fa-history" aria-hidden="true"></i><dt>Updated in the last 7 days</dt><dd id="updated-articles">&mdash;</dd></div>
           </dl>
           <div class="dashboard-columns">
@@ -71,14 +72,21 @@
           <div class="admin-card news-table-card">
             <div class="news-filters">
               <label>Search articles <input type="search" id="article-search" placeholder="Search by title or author"></label>
-              <label>Status <select id="article-filter"><option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option></select></label>
+              <label>Status <select id="article-filter"><option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="scheduled">Scheduled</option></select></label>
+              <label>Category <select id="article-category-filter"><option value="">All categories</option></select></label>
               <label>Sort by <select id="article-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
             </div>
             <p id="table-status" class="admin-status skeleton" role="status">Loading articles?</p>
+            <div id="article-empty-state" class="admin-empty-state" role="status" hidden>
+              <i id="article-empty-icon" class="fas fa-newspaper" aria-hidden="true"></i>
+              <h2 id="article-empty-title">No articles yet</h2>
+              <p id="article-empty-message">Create your first article to get started.</p>
+              <a class="btn btn-primary" id="article-empty-action" href="#editor">Create first article</a>
+            </div>
             <div class="news-table-wrap" id="news-table-wrap" hidden>
               <table class="news-table">
                 <caption class="screen-reader">News articles</caption>
-                <thead><tr><th scope="col">Article</th><th scope="col">Author</th><th scope="col">Published</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+                <thead><tr><th scope="col">Article</th><th scope="col">Author</th><th scope="col">Publication</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
                 <tbody id="article-list"></tbody>
               </table>
             </div>

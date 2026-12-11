@@ -1,0 +1,217 @@
+/* Shared DNA editorial and administrative presentation. */
+:root {
+  --ink: #11283a;
+  --ink-soft: #314e60;
+  --navy: #175568;
+  --navy-deep: #102f42;
+  --navy-soft: #e8f1f2;
+  --gold: #a36b2e;
+  --paper: #fff;
+  --mist: #f5f3ed;
+  --mist-2: #eaf0ee;
+  --line: #dce5e4;
+  --text: #344f5d;
+  --muted: #526773;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --font-editorial: Georgia, "Noto Serif", serif;
+}
+body { color: var(--text); }
+#page-loader { display: none; }
+.form-card .form-card-body { height: auto; min-height: 0; padding: 1.5rem; }
+.form-card-body .btn { white-space: normal; line-height: 1.4; }
+:focus-visible { outline: 3px solid #b77125; outline-offset: 4px; }
+.container { max-width: 1260px; }
+body > nav { background: #fff; border-bottom: 1px solid var(--line); }
+body > nav::before { background: var(--navy-deep); height: 3px; }
+.nav-links a, .dna-news-header nav.dna-main-nav > a { border-radius: 6px; }
+.btn, .dna-news-filters button { border-radius: 8px; box-shadow: none; min-height: 42px; }
+.btn:hover { transform: none; }
+.mobile-drawer a.btn-primary, .mobile-drawer a.btn-primary:hover { color: #fff; }
+.btn-primary:hover { box-shadow: none; }
+.section-title, .hero h1, .dna-news-container h1 { font-family: var(--font-editorial); font-weight: 700; letter-spacing: -.025em; }
+.section-label { letter-spacing: .13em; color: #875522; }
+.section-title span { color: var(--navy); }
+section[id] { scroll-margin-block-start: 6rem; }
+.hero {
+  isolation: isolate;
+  background: var(--navy-deep);
+  text-align: start;
+  padding: clamp(3.5rem, 8vw, 8rem) 0 0;
+  color: #fff;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 36%;
+  background: #18465a;
+  border-inline-start: 1px solid #477082;
+}
+.hero .hero-emblem {
+  z-index: 0;
+  inset: 1rem 1.5rem auto auto;
+  inline-size: min(39vw, 34rem);
+  block-size: auto;
+  transform: none;
+  opacity: .22;
+  transform: none !important;
+}
+[dir="rtl"] .hero .hero-emblem { inset-inline: auto 1.5rem; }
+.hero-inner { max-width: 69%; margin: 0; }
+.hero-eyebrow {
+  background: transparent;
+  border-color: #7092a1;
+  box-shadow: none;
+  color: #fff;
+  border-radius: 5px;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  margin-block-end: 1.25rem;
+}
+.hero h1 { color: #fff; font-size: clamp(2.8rem, 6vw, 5.8rem); line-height: 1.05; }
+.hero h1 span { color: #f3c789; }
+.hero p { color: #dfebef; font-weight: 400; margin-inline: 0; }
+.hero-actions, .hero-trust { justify-content: start; }
+.hero-actions { margin-block-end: 1.5rem; }
+.hero-actions .btn-primary { background: #f3c789; color: #192e39; border-color: #f3c789; }
+.hero-actions .btn-outline-dark { border-color: #b0c5ce; color: #fff; }
+.hero-actions .btn-outline-dark:hover { background: #244e62; }
+.hero-trust span { color: #e4edf0; }
+.hero-trust i { color: #f3c789; }
+.hero-pillars { max-width: none; margin: clamp(2.5rem, 5vw, 5rem) 0 0; gap: 1px; background: #547687; }
+.hero .pillar { text-align: start; border: none; border-radius: 0; background: #13384d; padding: clamp(1rem, 3vw, 2rem); box-shadow: none; }
+.hero .pillar:hover { transform: none; }
+.hero .pillar-icon { margin: 0 0 .7rem; width: 2.15rem; height: 2.15rem; border-radius: 6px; color: #f3c789; background: #265166; font-size: 1rem; }
+.hero .pillar h6 { color: #fff; }
+.hero .pillar p { margin: .2rem 0 0; }
+.stats-strip { background: #f3ebe0; border-bottom: 1px solid #e5d8c9; }
+.stats-strip .container { border: 0; border-radius: 0; box-shadow: none; }
+.stat-block { border: 0; border-inline-end: 1px solid #e5d8c9; }
+.stat-block .num { font-family: var(--font-editorial); }
+.features .section-center, .why .section-center, .team .section-center,
+.srb .section-center, .compliance .section-center { text-align: start; margin-block-end: clamp(1.6rem, 5vw, 3.6rem); }
+.section-center .section-subtitle { margin-inline: 0; }
+.feature-num { display: none; }
+.feature-card, .team-card, .dna-news-card, .admin-card { border-radius: var(--radius-lg); box-shadow: 0 4px 18px #102f420a; }
+.feature-card:hover { transform: translateY(-3px); }
+.why .feature-card { text-align: start; }
+.why .feature-icon { margin-inline: 0; }
+.page-hero { background: var(--navy-deep); color: #fff; text-align: start; }
+.page-hero .page-hero-inner { margin-inline: 0; text-align: start; }
+.page-hero h1 { color: #fff; font-family: var(--font-editorial); }
+.page-hero h1 span { color: #f3c789; }
+.page-hero p { color: #dfebef; }
+.members-section { background: var(--mist); }
+.members-table-wrap { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: auto; }
+.members-table tbody tr:nth-child(even) { background: #f2f7f6; }
+footer .dna-language-picker label { color: #e8f1f3; }
+html:not([lang="en"]) :is(.hero, .page-hero, .dna-news-container) :is(h1,h2,h3) { font-family: inherit; }
+footer#contact, .dna-news-footer { background: var(--navy-deep); color: #e8f1f3; }
+.dna-news-footer { border-top: 3px solid #b98752; }
+.dna-news-footer .dna-news-container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.dna-news-footer a { color: #fff; }
+.dna-news-footer-links { display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
+.dna-news-header { border-bottom: 1px solid var(--line); }
+.dna-news-masthead > .dna-language-picker { margin-inline-start: auto; }
+.dna-news-header nav.dna-main-nav { flex: 1 1 30rem; }
+.dna-language-picker { max-inline-size: 100%; }
+.dna-language-picker :is(select, button) { min-height: 40px; border-radius: 7px; }
+.dna-news-filters :is(input, select, textarea) { border-color: #aabec5; background: #fff; color: var(--ink); }
+.dna-news-card { border-radius: 12px; }
+.dna-news-card h2, .dna-news-card h3 { font-family: var(--font-editorial); }
+.dna-contact-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(1rem, 4vw, 3rem); align-items: start; }
+.dna-contact-form, .dna-contact-details { padding: clamp(1rem, 4vw, 2rem); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.dna-contact-details { overflow-wrap: anywhere; }
+.dna-contact-details ul { display: grid; gap: .65rem; margin-block-start: .8rem; }
+.dna-contact-alert { border-inline-start: 3px solid var(--navy); padding: .7rem 1rem; background: var(--navy-soft); margin-block: 1rem; }
+.dna-contact-alert[role="alert"] { border-color: #a63843; background: #fff2f1; }
+.dashboard-body { background: #eef3f2; }
+.dashboard-sidebar { background: var(--navy-deep); border-inline-end: 0; }
+.dashboard-sidebar .dashboard-brand, .dashboard-sidebar .dashboard-brand small,
+.dashboard-sidebar .sidebar-nav a { color: #edf5f6; }
+.dashboard-sidebar .dashboard-brand img { background: #fff; padding: 4px; border-radius: 8px; }
+.dashboard-sidebar .sidebar-nav a:is(:hover, .active, [aria-current]) { background: #286176; color: #fff; }
+.dashboard-sidebar .sidebar-logout { color: #edf5f6; }
+.dashboard-sidebar .sidebar-logout:hover { color: #fff; background: #286176; }
+.dashboard-sidebar :focus-visible { outline-color: #f3c789; }
+.workspace-bar { border-bottom-color: #cfdcde; }
+.dashboard-body .admin-metrics > div { border-block-start: 3px solid var(--navy); }
+.dashboard-body .admin-empty-state {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: .65rem;
+  margin-block: 1rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  text-align: center;
+}
+.dashboard-body .admin-empty-state > i { color: var(--navy); font-size: 2rem; }
+.dashboard-body .admin-empty-state h2 { margin: 0; color: var(--navy-deep); font-size: 1.2rem; }
+.dashboard-body .admin-empty-state p { margin: 0; max-width: 38rem; }
+.dashboard-body .message-content { max-width: 42rem; margin-block: .6rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dashboard-body .dna-news-plain { white-space: pre-wrap; }
+.dashboard-body .dna-page-review-actions { margin-block: 1rem; }
+.dashboard-body .dna-page-review-list { display: grid; gap: .75rem; }
+.dashboard-body .dna-page-review-list label { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; overflow-wrap: anywhere; }
+.dashboard-body .dna-page-review-list textarea { min-width: 0; width: 100%; font: inherit; padding: .45rem; }
+.dashboard-body details > summary { cursor: pointer; }
+.dashboard-body .admin-card fieldset { display: grid; gap: 12px; width: 100%; min-width: 0; border: 0; padding: 0; }
+.dashboard-body .admin-card fieldset legend { margin-bottom: .25rem; color: var(--navy-deep); font-weight: 700; }
+.dashboard-body .admin-card fieldset:disabled { opacity: .6; }
+.sign-in-body { background: var(--mist); min-height: 100dvh; }
+.sign-in-shell { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); max-width: 65rem; }
+.sign-in-brand { display: grid; align-content: center; gap: .75rem; padding: clamp(1.5rem, 5vw, 3.8rem); border-radius: var(--radius-lg); color: #fff; background: var(--navy-deep); }
+.sign-in-brand .section-title { color: #fff; margin: 0; }
+.sign-in-brand p { color: #e0ebef; }
+.sign-in-shell .admin-card { padding: clamp(1.5rem, 5vw, 3.25rem); }
+.sign-in-password, .sign-in-addition { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: end; }
+.sign-in-password button, .sign-in-addition button { min-width: 4.25rem; min-height: 42px; }
+.sign-in-captcha { width: 100%; min-width: 0; }
+@media (max-width: 420px) {
+  .sign-in-addition { grid-template-columns: minmax(0, 1fr); }
+  .sign-in-addition button { justify-self: start; }
+}
+.sign-in-shell .admin-status { color: #8a293a; }
+@media (max-width: 760px) {
+  .hero-inner { max-width: 100%; }
+  .hero::after { inline-size: 25%; }
+  .hero .hero-emblem { opacity: .10; inline-size: 65vw; }
+  .hero-pillars { grid-template-columns: 1fr; }
+  .dna-news-header nav.dna-main-nav { justify-content: start; }
+  .dna-contact-layout, .sign-in-shell { grid-template-columns: 1fr; }
+  .dashboard-body .dna-page-review-list label { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+.dna-admin-page .dna-news-header { border-bottom: 1px solid var(--line); }
+.dna-admin-page .dna-news-brand img { inline-size: 3rem; }
+.dna-admin-page .dna-news-header nav { gap: .25rem; }
+.dna-admin-page .dna-news-header nav a {
+  padding: .45rem .75rem; border-radius: 6px; text-decoration: none;
+}
+.dna-admin-page .dna-news-header nav a:is(:hover, [aria-current="page"]) { background: var(--navy-soft); }
+.dna-admin-page main h1 { font: 800 clamp(1.7rem, 4vw, 2.5rem)/1.2 var(--font-display); }
+.dna-admin-page .dna-news-card { padding: clamp(1rem, 2vw, 1.5rem); }
+.dna-admin-page .dna-news-grid { align-items: start; }
+.dna-admin-page .dna-news-grid > section { margin-block-start: 1rem; }
+.dna-admin-page main section { padding-block: 0; }
+.dna-admin-page form { margin-block: .8rem; }
+.dna-admin-page :is(#category-form, #publishing-form) { display: grid; align-items: stretch; }
+.dna-admin-page .dna-news-filters :is(input:not([type="checkbox"]), select) { width: 100%; }
+.dna-admin-page #publishing-fields { border: 0; padding: 0; }
+.dna-admin-page #publishing-fields label:has(input[type="checkbox"]) {
+  display: flex; align-items: center; gap: .6rem;
+}
+.dna-admin-page #publishing-fields button { justify-self: start; }
+.dna-admin-page button:disabled, .dna-admin-page fieldset:disabled button { opacity: .5; cursor: not-allowed; }
+.dna-admin-empty { padding: .9rem 1rem; margin-block: .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.dna-admin-empty[hidden], .dna-admin-page #publish-time[hidden] { display: none; }

@@ -1,0 +1,29 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Laravel runtime and generated files
+laravel/storage/
+laravel/bootstrap/cache/*.php
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.cache
+.cache/
+
+# Build output and archive artifacts
+dist/
+build/
+public/build/
+assets.zip
+demo/out.zip
+
+# Nested workspace copy
+dna-digital-news-association-/
