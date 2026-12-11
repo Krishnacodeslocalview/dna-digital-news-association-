@@ -1,4 +1,9 @@
-Options -Indexes
+Options -Indexes -MultiViews
+
+<IfModule mod_mime.c>
+    AddType text/javascript .js .mjs
+</IfModule>
+
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [L]
