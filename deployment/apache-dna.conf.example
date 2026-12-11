@@ -1,0 +1,15 @@
+# Include in the DNA HTTPS virtual host after setting up its normal PHP handler.
+# Replace this path with the absolute path of the complete release.
+DocumentRoot "/srv/dna/current/laravel/public"
+
+<Directory "/srv/dna/current/laravel/public">
+    Require all granted
+    Options -Indexes -MultiViews
+    DirectoryIndex index.php
+    AllowOverride FileInfo Options
+    AddType text/javascript .mjs
+</Directory>
+
+# The existing laravel/public/.htaccess sends non-file requests to index.php.
+# Keep mod_rewrite, mod_mime, and mod_dir enabled. The Laravel asset controller
+# supplies the same JavaScript MIME type for modules stored outside public/.

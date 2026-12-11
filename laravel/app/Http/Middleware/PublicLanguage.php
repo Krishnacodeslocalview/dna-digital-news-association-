@@ -16,13 +16,11 @@ class PublicLanguage
         }
 
         $languages = config('news.languages');
-        $newsPage = $request->is('news', 'news.html', 'news/*');
         $explicit = $request->query('language');
         $selected = is_string($explicit) && isset($languages[$explicit]);
         $stored = $request->cookie('dna_language');
-        $automatic = $newsPage ? $request->getPreferredLanguage(array_keys($languages)) : null;
         $preference = is_string($stored) && isset($languages[$stored]) ? $stored : null;
-        $language = $selected ? $explicit : ($preference ?? $automatic ?? 'en');
+        $language = $selected ? $explicit : ($preference ?? 'en');
         $previous = app()->getLocale();
         app()->setLocale($language);
 
@@ -35,7 +33,7 @@ class PublicLanguage
             app()->setLocale($previous);
         }
         $response->headers->set('Content-Language', $language);
-        $response->setVary($newsPage ? ['Accept-Language', 'Cookie'] : 'Cookie', false);
+        $response->setVary('Cookie', false);
         if ($selected) {
             $response->headers->setCookie(cookie('dna_language', $language, 60 * 24 * 365));
         }
