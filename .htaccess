@@ -2,6 +2,16 @@
 Options -Indexes +FollowSymLinks
 RewriteEngine On
 
+# Keep Laravel internals and Git metadata private on project-root hosting.
+RewriteRule ^(?:laravel|\.git)(?:/|$) - [F,NC]
+RewriteRule ^laravel-gateway\.php(?:/|$) - [F,NC]
+
+# Match dynamic routes before the static HTML rules. END preserves the original
+# request URI and prevents the gateway's direct-access rule from running again.
+RewriteRule ^(?:admin|api|media)(?:/|$) laravel-gateway.php [END]
+RewriteRule ^news/.+ laravel-gateway.php [END]
+RewriteRule ^(?:dna-[a-z-]+\.(?:css|js)|admin(?:-layout)?\.js|article-format\.mjs)$ laravel-gateway.php [END]
+
 # Use HTTPS (uncomment if SSL is installed)
 # RewriteCond %{HTTPS} off
 # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
