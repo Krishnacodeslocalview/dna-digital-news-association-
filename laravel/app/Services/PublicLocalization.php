@@ -36,7 +36,7 @@ class PublicLocalization
             $targets = $this->targets($query);
             $sources = array_values(array_unique(array_column($targets, 2)));
             $matches = array_intersect_key($pages->bundled($locale), array_flip($sources));
-            $published = $pages->values($pages->stored($page, $locale)?->approved);
+            $published = $pages->approvedForPublic($page, $locale);
             $interface = $locale === 'kn' ? app('translation.loader')->load($locale, '*', '*') : [];
             foreach (array_diff($sources, array_keys($matches)) as $source) {
                 $translation = $published[hash('sha256', $source)] ?? null;

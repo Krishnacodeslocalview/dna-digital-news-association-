@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
 class PageTranslations
@@ -37,7 +38,7 @@ class PageTranslations
 
     public function published(string $page, string $language): array
     {
-        $approved = $this->values($this->stored($page, $language)?->approved);
+        $approved = $this->approvedForPublic($page, $language);
         $result = [];
         foreach ($this->slots($page, $language) as $id => $source) {
             if (isset($approved[$id]) && $approved[$id] !== '') $result[$source] = $approved[$id];
@@ -45,6 +46,18 @@ class PageTranslations
 
         return $result;
     }
+
+    public function approvedForPublic(string $page, string $language): array
+    {
+        try {
+            return $this->values($this->stored($page, $language)?->approved);
+        } catch (QueryException $exception) {
+            report($exception);
+
+            return [];
+        }
+    }
+
 
     public function stored(string $page, string $language): ?object
     {

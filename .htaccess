@@ -10,7 +10,8 @@ RewriteRule ^laravel-gateway\.php(?:/|$) - [F,NC]
 # request URI and prevents the gateway's direct-access rule from running again.
 RewriteRule ^(?:admin|api|media)(?:/|$) laravel-gateway.php [END]
 RewriteRule ^news/.+ laravel-gateway.php [END]
-RewriteRule ^(?:dna-[a-z-]+\.(?:css|js)|admin(?:-layout)?\.js|article-format\.mjs)$ laravel-gateway.php [END]
+RewriteRule ^(?:(?:members2?)/?)?$ laravel-gateway.php [END]
+RewriteRule ^(?:dna-[a-z-]+\.(?:css|js)|admin(?:-layout)?\.js|(?:article-format|languages|site-language)\.mjs)$ laravel-gateway.php [END]
 
 # Use HTTPS (uncomment if SSL is installed)
 # RewriteCond %{HTTPS} off
