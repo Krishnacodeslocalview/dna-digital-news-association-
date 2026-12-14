@@ -6,6 +6,12 @@ Deploy the parent project tree with `index.html`, the other existing templates, 
 
 Remove the static homepage fallback and extension stripping from the DNA virtual host or CDN rules where they intercept application URLs. Preserve query strings and forward unknown paths to Laravel. Bypass shared caching for admin and API requests and for locale-dependent HTML unless the cache honors the application's cookie and language variation. Verify MIME types through the public hostname after invalidating stale responses.
 
+## Article image uploads
+
+Laravel converts uploaded article images to WebP. Enable GD with WebP support in the PHP runtime serving Laravel. On XAMPP for Windows, open the active php.ini (C:/xampp82/php/php.ini for the local setup), change ;extension=gd to extension=gd, and restart Apache or the PHP development server, depending on which serves the site. Run C:/xampp82/php/php.exe --ri gd to verify that GD and WebP support are both enabled for the XAMPP PHP executable.
+
+After restarting, verify uploads by saving an article with a JPEG, PNG, or WebP image.
+
 ## Local development
 
 From the complete project root, start Laravel on an unused loopback port. For XAMPP on Windows, use the existing PHP configuration and the same public entry point as production.
