@@ -24,3 +24,4 @@ class MediaController
         return response($data, 200, ['Content-Type' => 'image/webp', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
     }
 }
+

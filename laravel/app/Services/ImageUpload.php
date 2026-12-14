@@ -32,3 +32,4 @@ class ImageUpload
         return $result;
     }
 }
+

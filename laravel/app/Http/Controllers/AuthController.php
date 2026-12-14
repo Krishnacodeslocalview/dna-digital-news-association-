@@ -101,3 +101,4 @@ class AuthController
         return password_verify($password, $hash);
     }
 }
+

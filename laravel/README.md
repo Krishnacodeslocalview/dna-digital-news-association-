@@ -214,3 +214,4 @@ Article translations use the existing `news_translations` table and Google Cloud
 - `routes` defines public and admin endpoints and the recovery command.
 - `database/migrations` adds the single-administrator database constraint.
 - `public/index.php` is the Laravel web entry point.
+

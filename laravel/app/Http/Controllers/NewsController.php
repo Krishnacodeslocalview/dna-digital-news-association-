@@ -172,3 +172,4 @@ class NewsController
         return response()->noContent();
     }
 }
+

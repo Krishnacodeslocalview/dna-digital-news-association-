@@ -127,3 +127,4 @@ class TranslationController
         return ['title' => $data['title'], 'content' => $data['content']];
     }
 }
+

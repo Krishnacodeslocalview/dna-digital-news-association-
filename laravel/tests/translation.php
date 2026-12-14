@@ -43,3 +43,4 @@ try {
     if ($error->getStatusCode() !== 503) throw $error;
 }
 echo "Passed translation-provider request, article format, public/admin template coverage and missing-key tests.\n";
+

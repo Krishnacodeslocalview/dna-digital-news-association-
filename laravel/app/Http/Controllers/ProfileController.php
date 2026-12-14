@@ -31,3 +31,4 @@ class ProfileController
         return $this->read($request);
     }
 }
+

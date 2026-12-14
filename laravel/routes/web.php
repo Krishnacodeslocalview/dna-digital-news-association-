@@ -84,3 +84,4 @@ Route::get('/{path}', [WebsiteController::class, 'asset'])->where('path', '.+')
         Illuminate\View\Middleware\ShareErrorsFromSession::class,
         Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
     ]);
+

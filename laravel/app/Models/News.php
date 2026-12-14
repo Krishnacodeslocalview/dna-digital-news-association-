@@ -15,3 +15,4 @@ class News extends Model
         $query->where('status', 'published')->where('published_at', '<=', now());
     }
 }
+

@@ -25,3 +25,4 @@ return new class extends Migration {
         throw new RuntimeException('The single administrator constraint is retained on rollback.');
     }
 };
+

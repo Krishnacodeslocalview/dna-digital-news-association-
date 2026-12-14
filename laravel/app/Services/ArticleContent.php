@@ -26,3 +26,4 @@ class ArticleContent
         return preg_replace('/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*/u', '$1$2', preg_replace('/^#{1,3} /m', '', $data['content']));
     }
 }
+

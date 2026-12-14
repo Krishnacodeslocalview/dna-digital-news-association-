@@ -58,3 +58,4 @@ class Translator
         return ['title' => $translatedTitle, 'content' => $translatedBody];
     }
 }
+

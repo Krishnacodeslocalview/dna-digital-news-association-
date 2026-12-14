@@ -50,3 +50,4 @@ Artisan::command('dna:recover-admin', function () {
     $this->info('Password changed. Previous sessions are invalid.');
     return 0;
 })->purpose('Recover the existing administrator account from a trusted terminal');
+

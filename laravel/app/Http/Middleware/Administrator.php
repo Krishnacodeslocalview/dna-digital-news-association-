@@ -24,3 +24,4 @@ class Administrator
         return $next($request);
     }
 }
+
