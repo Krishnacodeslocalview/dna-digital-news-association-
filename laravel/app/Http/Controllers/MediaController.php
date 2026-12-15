@@ -14,6 +14,11 @@ class MediaController
         $admin = $user?->role === 'admin' && User::where('role', 'admin')->count() === 1
             && (int) $request->session()->get('auth_version', -1) === (int) $user->auth_version;
         if ($category === 'news') {
+            if ($request->has('preview')) {
+                $image = News::published()->whereKey($id)->value('image');
+                abort_unless($image, 404);
+                return \App\Services\NewsPreview::response($image);
+            }
             $data = ($admin ? News::query() : News::published())->whereKey($id)->value('image');
         } else {
             abort_unless($category === 'authors', 404);

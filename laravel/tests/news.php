@@ -313,7 +313,11 @@ for ($index = 0; $index < 12; $index++) {
 $search = json(sendRequest('GET', '/api/news-catalog?q=searchable&category=city-news&page=2'));
 verify($search['articles']['total'] === 13 && count($search['articles']['data']) === 1, 'Search, filter or pagination failed.');
 verify(count(json(sendRequest('GET', '/api/news-catalog'))['featured']) === 1, 'Featured article is missing.');
-verify(str_contains(sendRequest('GET', $article['url'], json: false)->getContent(), 'Related news'), 'Related articles are missing.');
+$detailHtml = sendRequest('GET', $article['url'], json: false)->getContent();
+verify(str_contains($detailHtml, 'Related News'), 'Related articles are missing.');
+$canonicalUrl = secure_url($article['url']);
+verify(str_contains($detailHtml, 'property="og:url" content="'.$canonicalUrl.'"'), 'Missing article URL.');
+verify(str_contains($detailHtml, 'https://wa.me/?text='.rawurlencode($article['title']."\nRead the full article: ".$canonicalUrl)), 'Wrong WhatsApp text.');
 
 config(['services.dna_translation.key' => 'fixture-only']);
 \Illuminate\Support\Facades\Http::preventStrayRequests();

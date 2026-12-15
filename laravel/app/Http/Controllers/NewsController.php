@@ -98,7 +98,7 @@ class NewsController
 
     public function article(Request $request, NewsTranslations $translations, int $id, string $slug)
     {
-        $news = $this->records()->published()->where('news.id', $id)->firstOrFail();
+        $news = $this->records()->published()->addSelect('news.image')->where('news.id', $id)->firstOrFail();
         $article = $this->representation($news);
         if ($slug !== (Str::slug($news->title) ?: 'article')) {
             $requested = $request->query('language');
@@ -116,7 +116,10 @@ class NewsController
         $translation = $language === 'en' ? null : $translations->approved($id, $language, $article['revision']);
 
         $related = $translations->forCards($related, $language);
-        return view('news.article', compact('article', 'related', 'language', 'translation'));
+        $preview = $article['imageUrl']
+            ? \App\Services\NewsPreview::metadata($news->image)
+            : null;
+        return view('news.article', compact('article', 'related', 'language', 'translation', 'preview'));
     }
 
     public function details(int $id)

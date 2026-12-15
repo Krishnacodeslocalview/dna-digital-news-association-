@@ -46,8 +46,7 @@ main.dna-news-container { padding-block: 2rem 3rem; }
 .dna-news-byline { color: #465875; }
 .dna-news-reading, .dna-news-related { max-inline-size: 46rem; margin-inline: auto; }
 .dna-news-reading > .dna-news-cover {
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  margin-bottom: 1rem;
   border-radius: .65rem;
 }
 .dna-news-container .dna-news-related {
@@ -55,7 +54,11 @@ main.dna-news-container { padding-block: 2rem 3rem; }
   margin-block-start: clamp(2rem, 5vw, 3rem);
 }
 .dna-news-related h2 { margin-block: 0 1rem; }
-.dna-news-related .dna-news-card { border: 0; }
+.dna-news-related .dna-news-card { border: 0; position: relative; }
+.dna-news-related .dna-news-read-more::after { content: ""; position: absolute; inset: 0; }
+.dna-news-related .dna-news-card:focus-within { outline: 3px solid #2863a9; }
+.dna-news-reading h1 { overflow-wrap: anywhere; line-height: 1.24; margin-bottom: .5rem; }
+.dna-news-related .dna-news-read-more { color: var(--navy); font-weight: 700; }
 .dna-news-content { font-size: 1.1rem; line-height: 1.75; margin-block: 1.25rem; overflow-wrap: anywhere; }
 .dna-news-plain { white-space: pre-wrap; }
 .dna-news-pagination { padding-block: 1rem; }
@@ -64,6 +67,7 @@ main.dna-news-container { padding-block: 2rem 3rem; }
   display: inline-flex; align-items: center; gap: .55rem;
   min-height: 2.75rem; padding: .65rem 1rem;
   border: 1px solid #dfe6ef; border-radius: 999px;
+  box-shadow: 0 3px 10px #1837570d;
   background: #fff; color: #203e60; font: inherit; font-weight: 650;
   text-decoration: none; transition: transform 150ms ease, box-shadow 150ms ease;
 }

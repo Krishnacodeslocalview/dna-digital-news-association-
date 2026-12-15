@@ -20,7 +20,11 @@ class PublicLanguage
         $selected = is_string($explicit) && isset($languages[$explicit]);
         $stored = $request->cookie('dna_language');
         $preference = is_string($stored) && isset($languages[$stored]) ? $stored : null;
-        $language = $selected ? $explicit : ($preference ?? 'en');
+        $newsPage = $request->is('news', 'news/*');
+        $language = $selected ? $explicit : $preference;
+        if ($language === null) {
+            $language = $newsPage ? $request->getPreferredLanguage(array_keys($languages)) : 'en';
+        }
         $previous = app()->getLocale();
         app()->setLocale($language);
 
@@ -33,7 +37,7 @@ class PublicLanguage
             app()->setLocale($previous);
         }
         $response->headers->set('Content-Language', $language);
-        $response->setVary('Cookie', false);
+        $response->setVary($newsPage ? 'Cookie, Accept-Language' : 'Cookie', false);
         if ($selected) {
             $response->headers->setCookie(cookie('dna_language', $language, 60 * 24 * 365));
         }
