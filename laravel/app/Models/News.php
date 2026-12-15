@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class News extends Model
 {
+    protected static function booted(): void
+    {
+        static::addGlobalScope('newsroom', function ($query) {
+            if ($access = request()->attributes->get('newsroom')) {
+                $access->scopeArticles($query);
+            }
+        });
+    }
+
     protected $table = 'news';
     protected $guarded = ['id'];
     protected $hidden = ['image'];

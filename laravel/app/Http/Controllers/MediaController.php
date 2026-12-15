@@ -2,7 +2,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\News;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -11,15 +10,15 @@ class MediaController
     public function show(Request $request, string $category, int $id)
     {
         $user = $request->user();
-        $admin = $user?->role === 'admin' && User::where('role', 'admin')->count() === 1
-            && (int) $request->session()->get('auth_version', -1) === (int) $user->auth_version;
+        $access = $request->attributes->get('newsroom');
+        $admin = $access?->owner() || ($category === 'authors' && $user?->id === $id);
         if ($category === 'news') {
             if ($request->has('preview')) {
                 $image = News::published()->whereKey($id)->value('image');
                 abort_unless($image, 404);
                 return \App\Services\NewsPreview::response($image);
             }
-            $data = ($admin ? News::query() : News::published())->whereKey($id)->value('image');
+            $data = ($access ? News::query() : News::published())->whereKey($id)->value('image');
         } else {
             abort_unless($category === 'authors', 404);
             abort_unless($admin || News::published()->where('author_id', $id)->exists(), 404);

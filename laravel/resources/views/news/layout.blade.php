@@ -35,7 +35,6 @@
             <a href="/members">{{ __('public.members') }}</a>
             <a href="/#team">{{ __('public.board') }}</a>
             <a href="/news" @if (request()->is('news', 'news/*')) aria-current="page" @endif>{{ __('public.news') }}</a>
-            <a href="/#compliance">{{ __('public.rules') }}</a>
             @unless (request()->is('news'))
                 <a href="/contact" @if (request()->is('contact')) aria-current="page" @endif>{{ __('public.contact') }}</a>
             @endunless

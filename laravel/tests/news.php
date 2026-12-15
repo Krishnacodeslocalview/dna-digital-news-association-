@@ -93,6 +93,7 @@ foreach (glob(__DIR__.'/../database/migrations/2026_12_08_00000[23456]_*.php') a
     }
     $migration->up();
 }
+(require __DIR__.'/../database/migrations/2026_12_15_000002_newsroom_access.php')->up();
 verify(DB::table('users')->value('password') === $hash, 'Migrations altered the existing fixture password hash.');
 verify(DB::table('news_translations')->where('language_code', 'gu')->value('translated_content') === 'Preserved approved text', 'Previously approved text changed.');
 verify((int) DB::table('news_translations')->where('language_code', 'gu')->value('source_revision') === 1, 'Existing approval was not tied to its source revision.');
@@ -453,6 +454,8 @@ status(sendRequest('GET', '/api/admin/news'), 401, 'Password change revoked sess
 $updatedHash = DB::table('users')->value('password');
 verify($previousHash !== $updatedHash && password_verify($newPassword, $updatedHash)
     && !password_verify(trim($newPassword), $updatedHash), 'Password change must preserve significant whitespace and store a bcrypt hash.');
+
+require __DIR__.'/newsroom.php';
 
 $database = $mariaDb ? 'disposable MariaDB' : 'isolated SQLite';
 echo "Passed Laravel news, scheduling, ten-language templates, locale persistence, RTL, translation review, contact and authentication tests ($database).\n";

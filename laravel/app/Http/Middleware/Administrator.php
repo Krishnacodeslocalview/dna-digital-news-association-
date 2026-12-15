@@ -1,10 +1,8 @@
 <?php
 namespace App\Http\Middleware;
 
-use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class Administrator
 {
@@ -14,12 +12,12 @@ class Administrator
         if (!$user) {
             return $request->is('api/*') ? response()->json(['error' => 'Sign in to continue.'], 401) : redirect('/admin/login');
         }
-        abort_unless($user->role === 'admin' && User::where('role', 'admin')->count() === 1, 403);
-        abort_unless((int) $user->dna_admin_slot === 1, 503, 'The single-administrator database migration is required.');
-        if ((int) $request->session()->get('auth_version', -1) !== (int) $user->auth_version) {
-            Auth::logout();
-            $request->session()->invalidate();
-            return $request->is('api/*') ? response()->json(['error' => 'Sign in again.'], 401) : redirect('/admin/login');
+        $access = $request->attributes->get('newsroom');
+        abort_unless($access?->active, 403);
+        // All other administrative routes, including translations and staff management, are owner-only.
+        if (!$access->owner()) {
+            abort_unless($request->is('admin','admin/news','admin/profile','api/admin/profile',
+                'api/admin/password','api/admin/news','api/news','api/news/*'),403);
         }
         return $next($request);
     }

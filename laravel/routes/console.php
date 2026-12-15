@@ -19,9 +19,10 @@ Artisan::command('dna:cutover-status', function () {
         'Migration recorded' => $schema->hasTable('migrations') && $connection->table('migrations')
             ->where('migration', '2026_12_08_000001_enforce_single_admin')->exists(),
         'Administrator slot exists' => $schema->hasColumn('users', 'dna_admin_slot'),
-        'Unique administrator index exists' => $schema->hasIndex('users', ['dna_admin_slot'], 'unique')
-            && $schema->hasIndex('users', 'dna_only_one_admin', 'unique'),
-        'Exactly one administrator exists' => $connection->table('users')->where('role', 'admin')->count() === 1,
+        'Newsroom access installed' => $schema->hasTable('newsroom_access')
+            && !$schema->hasIndex('users', 'dna_only_one_admin', 'unique'),
+        'Active Super Admin exists' => $schema->hasTable('newsroom_access')
+            && $connection->table('newsroom_access')->where('role','super_admin')->where('active',true)->exists(),
     ];
 
     foreach ($checks as $label => $passed) $this->line($label.': '.($passed ? 'yes' : 'no'));
@@ -32,8 +33,9 @@ Artisan::command('dna:cutover-status', function () {
 
 Artisan::command('dna:recover-admin', function () {
     $email = strtolower(trim((string) $this->ask('Existing administrator email')));
-    $user = User::where('role', 'admin')->sole();
-    if ($user->email !== $email) {
+    $user = User::where('role', 'admin')->where('email',$email)
+        ->whereHas('access',fn($q)=>$q->where('role','super_admin')->where('active',true))->first();
+    if (!$user) {
         $this->error('This does not match the existing administrator.');
         return 1;
     }
@@ -44,7 +46,7 @@ Artisan::command('dna:recover-admin', function () {
         return 1;
     }
     User::whereKey($user->id)->where('role', 'admin')->update([
-        'password' => password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]),
+        'password' => \Illuminate\Support\Facades\Hash::make($password),
         'auth_version' => DB::raw('auth_version + 1'),
     ]);
     $this->info('Password changed. Previous sessions are invalid.');

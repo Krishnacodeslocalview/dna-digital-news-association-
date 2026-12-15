@@ -26,11 +26,9 @@ class AuthController
         $user = User::where('role', 'admin')->whereRaw('LOWER(TRIM(email)) = ?', [$email])->first();
         $hash = $user?->password ?? '$2y$12$ZG5hX2NvbnN0YW50X2R1beO5kmYrKzYy/MpbKoQsX0ZwY8NAOboHO';
         $matches = self::verify($input['password'], $hash);
-        if (!$user || !$matches) {
+        if (!$user || !$matches || !$user->access?->active) {
             return response()->json(['error' => 'Email or password is incorrect.'], 401);
         }
-        abort_unless(User::where('role', 'admin')->count() === 1, 503, 'The administrator account is temporarily unavailable.');
-        abort_unless((int) $user->dna_admin_slot === 1, 503, 'The single-administrator database migration is required.');
         Auth::login($user);
         $request->session()->regenerate();
         $request->session()->put('auth_version', (int) $user->auth_version);
@@ -88,7 +86,7 @@ class AuthController
         $user = $request->user();
         abort_unless(self::verify($input['currentPassword'], $user->password), 422, 'Current password is incorrect.');
         $updated = User::whereKey($user->id)->where('role', 'admin')->where('auth_version', $user->auth_version)->update([
-            'password' => password_hash($input['newPassword'], PASSWORD_BCRYPT, ['cost' => 12]),
+            'password' => \Illuminate\Support\Facades\Hash::make($input['newPassword']),
             'auth_version' => DB::raw('auth_version + 1'),
         ]);
         abort_unless($updated, 409, 'The account changed. Sign in again.');

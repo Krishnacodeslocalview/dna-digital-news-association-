@@ -58,6 +58,7 @@ if (PHP_SAPI === 'cli') {
         'password' => password_hash((string) getenv('DNA_BROWSER_PASSWORD'), PASSWORD_BCRYPT),
         'role' => 'admin', 'dna_admin_slot' => 1,
     ]);
+    (require __DIR__.'/../database/migrations/2026_12_15_000002_newsroom_access.php')->up();
     $category = DB::table('news_categories')->insertGetId(['name' => 'Community', 'slug' => 'community']);
     $image = imagecreatetruecolor(720, 405);
     imagefilledrectangle($image, 0, 0, 720, 405, 0x203e60);

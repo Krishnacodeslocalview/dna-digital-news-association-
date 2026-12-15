@@ -42,6 +42,7 @@ class WebsiteController
 
     public function dashboard()
     {
+        if (!request()->user()->access->owner()) return response()->view('news.desk')->header('Cache-Control','no-store');
         return $this->html('admin', true);
     }
 
@@ -72,6 +73,7 @@ class WebsiteController
             $html = str_replace('src="/admin.js"', 'src="/admin.js?v='.$scriptVersion.'"', $html);
         }
         if ($page === 'admin') {
+            $html = str_replace('<a href="#settings" title="Settings">', '<a href="/admin/users"><i class="fas fa-users" aria-hidden="true"></i><span>User Management</span></a><a href="#settings" title="Settings">', $html);
             $html = str_replace('<a href="#editor" title="Add New Article">', '<a href="/admin/news" title="Categories and scheduling"><i class="fas fa-tags" aria-hidden="true"></i><span>Categories and scheduling</span></a><a href="#editor" title="Add New Article">', $html);
             $html = str_replace('<a href="#settings" title="Settings">', '<a href="/admin/contact" title="Contact messages"><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact messages</span></a><a href="#settings" title="Settings">', $html);
             $html = str_replace('<a href="#settings" title="Settings">', '<a href="/admin/translations" title="Translation Review"><i class="fas fa-language" aria-hidden="true"></i><span>Translation Review</span></a><a href="#settings" title="Settings">', $html);

@@ -9,6 +9,7 @@ use App\Services\ImageUpload;
 use App\Services\NewsTranslations;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -47,6 +48,11 @@ class NewsController
         return $this->records()->published()->orderByDesc('news.published_at')->orderByDesc('news.id')->get()->map($this->representation(...));
     }
 
+    private function viewsKey(int $id): string
+    {
+        return 'dna:views:'.now('Asia/Kolkata')->toDateString().':'.$id;
+    }
+
     public function catalog(Request $request)
     {
         $filters = $request->validate([
@@ -77,8 +83,13 @@ class NewsController
             });
         }
 
+        $page = $articles->paginate(12);
+        $counts = Cache::many($page->getCollection()->map(fn($item)=>$this->viewsKey($item->id))->all());
         return [
-            'articles' => $articles->paginate(12)->through($this->representation(...)),
+            'topics' => NewsCategory::whereIn('id', News::published()->select('category_id'))->orderBy('name')->get(['name','slug']),
+            'articles' => $page->through(fn($item)=>$this->representation($item) + [
+                'readsToday'=>(int)($counts[$this->viewsKey($item->id)] ?? 0),
+            ]),
             'featured' => empty($filters['q']) && empty($filters['category']) && (int) ($filters['page'] ?? 1) === 1
                 ? $published->where('news.is_featured', true)->limit(3)->get()->map($this->representation(...))
                 : [],
@@ -104,6 +115,14 @@ class NewsController
             $requested = $request->query('language');
             $query = is_string($requested) && isset(config('news.languages')[$requested]) ? '?'.http_build_query(['language' => $requested]) : '';
             return redirect($article['url'].$query, 301);
+        }
+        if (!$request->user() && !$request->isMethod('HEAD')) {
+            $key = $this->viewsKey($id);
+            if (!$request->session()->has($key)) {
+                Cache::add($key, 0, now()->addDay());
+                Cache::increment($key);
+                $request->session()->put($key, true);
+            }
         }
         $related = $this->records()->published()->where('news.id', '<>', $id);
         if ($news->category_id !== null) {
@@ -135,11 +154,20 @@ class NewsController
     public function save(ArticleRequest $request, ImageUpload $images, ?int $id = null)
     {
         $data = $request->validated();
+        $access = $request->user()->access;
+        abort_unless($access->allows($id ? 'edit' : 'create'), 403);
+        if (!$access->owner() && (!$id || array_key_exists('categoryId', $data))) {
+            abort_unless(isset($data['categoryId']) && NewsCategory::whereKey($data['categoryId'])->exists(), 403);
+        }
         $image = $images->encode($request);
         $remove = $request->boolean('removeImage');
         abort_if($remove && $image !== null, 422, 'Choose replacement or removal.');
         $news = DB::transaction(function () use ($id, $data, $request, $image, $remove) {
             $news = $id ? News::lockForUpdate()->findOrFail($id) : new News(['author_id' => $request->user()->id, 'revision' => 1, 'status' => 'draft']);
+            if (!$request->user()->access->allows('publish')) {
+                abort_if($news->status === 'published' || ($data['status'] ?? 'draft') !== 'draft'
+                    || array_key_exists('featured', $data), 403);
+            }
             $oldTitle = $news->title;
             $oldContent = $news->content;
             $oldStatus = $news->status;
@@ -171,6 +199,7 @@ class NewsController
 
     public function delete(int $id)
     {
+        abort_unless(request()->user()->access->allows('delete'), 403);
         News::findOrFail($id)->delete();
         return response()->noContent();
     }

@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\StaffController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\MediaController;
@@ -31,7 +32,9 @@ Route::get('/admin/login/challenge', fn (Request $request) => response()
     ->header('Cache-Control', 'no-store'))->middleware('throttle:30,1,dna-addition:')->block();
 Route::middleware(Administrator::class)->group(function () {
     Route::get('/admin', [WebsiteController::class, 'dashboard']);
-    Route::get('/admin/news', fn () => response()->view('news.admin')->header('Cache-Control', 'no-store'));
+    Route::get('/admin/users', [StaffController::class,'index']);
+    Route::post('/admin/users/{id?}', [StaffController::class,'save'])->whereNumber('id')->middleware('throttle:30,1');
+    Route::get('/admin/news', fn () => response()->view(request()->user()->access->owner() ? 'news.admin' : 'news.desk')->header('Cache-Control', 'no-store'));
     Route::get('/admin/profile', fn () => redirect('/admin#admin-profile'));
     Route::get('/admin/translations', [TranslationReviewController::class, 'index'])->name('translation.queue');
     Route::get('/admin/translations/pages', [PageTranslationController::class, 'index'])->name('translation.pages');

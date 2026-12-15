@@ -11,7 +11,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $csrf = Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class;
         $bindings = Illuminate\Routing\Middleware\SubstituteBindings::class;
         $middleware->web(
-            append: [App\Http\Middleware\PublicLanguage::class, $csrf, $bindings],
+            append: [App\Http\Middleware\NewsroomSession::class, App\Http\Middleware\PublicLanguage::class, $csrf, $bindings],
             remove: [$csrf, $bindings],
         );
     })

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=desk2">
 
   <style>
     .news-section { padding: 0 0 clamp(32px, 6vw, 72px); }
@@ -48,7 +48,6 @@
         <li><a href="members.html">Members</a></li>
         <li><a href="index.html#team">Board</a></li>
         <li><a href="news.html" aria-current="page" class="active">News</a></li>
-        <li><a href="index.html#compliance">Rules</a></li>
       </ul>
       <a href="index.html#apply" class="btn btn-primary nav-cta">
         <i class="fas fa-user"></i> Become a Member
@@ -75,7 +74,6 @@
     <a href="members.html">Members</a>
     <a href="index.html#team">Board of Directors</a>
     <a href="news.html" aria-current="page" class="active">News</a>
-    <a href="index.html#compliance">Rules</a>
     <a href="index.html#contact">Contact</a>
     <a href="index.html#apply" class="btn btn-primary" style="justify-content:center;">Become a Member</a>
   </div>
@@ -83,6 +81,7 @@
 
 <main>
   <section class="news-section" aria-label="Published news">
+    <div class="container topics" id="news-topics" role="group" aria-label="Filter news by category"></div>
     <div class="container news-list" id="news-list">
       <p id="news-status" role="status"></p>
       <noscript><p>Enable JavaScript to view the latest news.</p></noscript>
@@ -123,7 +122,6 @@
           <li><a href="index.html#about">About Us</a></li>
           <li><a href="index.html#srb">The SRB</a></li>
           <li><a href="index.html#why">Why Join DNA</a></li>
-          <li><a href="index.html#join-rules">Rules to Join</a></li>
           <li><a href="members.html">Member Portals</a></li>
         </ul>
       </div>
@@ -131,8 +129,6 @@
         <h5>Information</h5>
         <ul>
           <li><a href="index.html#srb">Self-Regulatory Body</a></li>
-          <li><a href="index.html#compliance">Digital Media Rules &amp; Ethics</a></li>
-          <li><a href="https://mib.gov.in/en/ministry/our-wings/digital-media" target="_blank" rel="noopener">IT Rules 2021 (MIB)</a></li>
           <li><a href="index.html#apply">Become a Member</a></li>
         </ul>
       </div>
@@ -255,6 +251,18 @@
       }
 
       list.replaceChildren(items);
+      const topics = document.getElementById('news-topics');
+      const categories = new Map(articles.filter(item=>item.category).map(item=>[item.categoryId,item.category]));
+      if(categories.size)for(const [id,name] of [[null,'All news'],...categories]) {
+        const button=document.createElement('button');
+        button.textContent=name;
+        button.setAttribute('aria-pressed',String(id===null));
+        button.onclick=()=>{
+          for(const chip of topics.children)chip.setAttribute('aria-pressed',String(chip===button));
+          Array.from(list.children).forEach((card,index)=>card.hidden=id!==null && articles[index].categoryId!==id);
+        };
+        topics.append(button);
+      }
       statusKey = '';
       updateStatus();
     } catch {
