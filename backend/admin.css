@@ -173,3 +173,35 @@ body { background: var(--mist); }
   [dir="rtl"] .dashboard-sidebar { transform: translateX(105%); }
   [dir="rtl"] .sidebar-open .dashboard-sidebar { transform: translateX(0); }
 }
+
+/* Editorial dashboard */
+.latest-news { container-type:inline-size }
+.latest-news h2 { border-inline-start:4px solid #247387; padding-inline-start:12px }
+#latest-news-list { margin:0; padding:0; list-style:none }
+.latest-row { display:grid; grid-template-columns:104px minmax(0,1fr) auto auto; align-items:center; gap:18px; padding:16px 0; border-top:1px solid #e1e9ed; transition:background-color .18s }
+.latest-row:last-child { padding-bottom:4px }
+.latest-row:is(:hover,:focus-within) { background:#f6f9fb }
+.latest-thumb { display:grid; place-items:center; width:100%; aspect-ratio:13/9; background:#e7eff3; color:#446679; font-size:22px; border-radius:10px; overflow:hidden }
+.latest-thumb img { width:100%; height:100%; object-fit:cover; min-height:0 }
+.latest-copy { min-width:0; overflow-wrap:anywhere }
+.latest-copy h3 { margin:3px 0 6px; color:#102f43; font:700 16px/1.35 var(--font-display,sans-serif) }
+.latest-topic { color:#236878; font-size:11px; text-transform:uppercase; letter-spacing:.07em; font-weight:700 }
+.latest-meta { display:flex; flex-wrap:wrap; gap:3px 12px; color:#526679; font-size:13px }
+.latest-badge { border-radius:20px; padding:4px 10px; font-size:12px; font-weight:600; justify-self:start }
+.state-Published { color:#126147; background:#e1f5eb }
+.state-Draft { color:#465970; background:#edf1f6 }
+.state-Scheduled { color:#855010; background:#fff1d7 }
+.latest-row .latest-action { display:inline-flex; justify-content:center; align-items:center; background:white; border:1px solid #cedde4; color:#174b62; font:600 13px/1.2 var(--font-body,sans-serif); padding:10px 12px; border-radius:8px; cursor:pointer; text-decoration:none }
+.latest-row .latest-action:hover { background:#123e55; color:white }
+@container (max-width:660px) {
+  .latest-row { grid-template-columns:76px minmax(0,1fr); gap:10px 12px }
+  .latest-thumb { align-self:start; aspect-ratio:1 }
+  .latest-copy h3 { font-size:15px }
+  .latest-badge { padding:4px 6px; font-size:11px }
+  .latest-row .latest-action { justify-self:start; padding:9px; font-size:12px }
+}
+@container (max-width:300px) {
+  .latest-row { grid-template-columns:62px minmax(0,1fr); column-gap:8px }
+  .latest-badge { font-size:10px; padding:4px }
+  .latest-meta { font-size:12px }
+}

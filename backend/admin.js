@@ -1,3 +1,4 @@
+import { renderLatestNews } from '/assets/js/admin-latest.js';
 import { renderArticleBody } from '/article-format.mjs';
 import { languageNames, populateLanguages } from '/languages.mjs';
 
@@ -432,25 +433,10 @@ function dashboardPage() {
     article.elements.title.focus();
   }
 
-  function renderSummary(list, items, dateField, empty) {
-    list.replaceChildren();
-    if (!items.length) list.append(element('li', empty, 'muted'));
-    for (const item of items.slice(0, 5)) {
-      const row = element('li');
-      const link = element('a', item.title);
-      link.href = '#editor';
-      link.addEventListener('click', event => { event.preventDefault(); editArticle(item); });
-      row.append(link, element('span', dateLabel(item[dateField]), 'muted'));
-      list.append(row);
-    }
-  }
-
   function renderDashboard() {
     byId('article-metrics').setAttribute('aria-busy', String(!loaded && !loadError));
     if (!loaded) {
-      if (loadError) for (const id of ['recent-activity', 'recent-published']) {
-        byId(id).replaceChildren(element('li', 'Could not load articles.', 'muted'));
-      }
+      if (loadError) byId('latest-news-list').replaceChildren(element('li', 'Could not load articles.', 'muted'));
       return;
     }
     const published = rows.filter(item => item.status === 'published');
@@ -462,9 +448,7 @@ function dashboardPage() {
     byId('scheduled-articles').textContent = scheduled.length;
     const weekAgo = Date.now() - 7 * 86400000;
     byId('updated-articles').textContent = rows.filter(item => Date.parse(item.updatedAt) >= weekAgo).length;
-    renderSummary(byId('recent-activity'), rows, 'updatedAt', 'No article activity yet.');
-    renderSummary(byId('recent-published'), published.toSorted((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)),
-      'publishedAt', 'No published articles yet.');
+    renderLatestNews(rows, editArticle);
   }
 
   function renderTable() {

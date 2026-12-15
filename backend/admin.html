@@ -7,8 +7,8 @@
   <link rel="icon" href="/favicon.png">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/assets/css/all.min.css">
-  <link rel="stylesheet" href="/dna-admin.css">
-  <script src="/admin.js" type="module"></script>
+  <link rel="stylesheet" href="/dna-admin.css?v=latest1">
+  <script src="/admin.js?v=latest1" type="module"></script>
   <script src="/site-language.mjs" type="module"></script>
 </head>
 <body class="dashboard-body">
@@ -58,10 +58,10 @@
             <div><i class="fas fa-clock" aria-hidden="true"></i><dt>Scheduled articles</dt><dd id="scheduled-articles">&mdash;</dd></div>
             <div><i class="fas fa-history" aria-hidden="true"></i><dt>Updated in the last 7 days</dt><dd id="updated-articles">&mdash;</dd></div>
           </dl>
-          <div class="dashboard-columns">
-            <section class="admin-card"><h2>Recent activity</h2><ul class="summary-list" id="recent-activity"><li class="skeleton">Loading activity?</li></ul></section>
-            <section class="admin-card"><h2>Recently published</h2><ul class="summary-list" id="recent-published"><li class="skeleton">Loading articles?</li></ul></section>
-          </div>
+          <section class="admin-card latest-news" aria-labelledby="latest-heading">
+            <h2 id="latest-heading">Latest News</h2>
+            <ul id="latest-news-list" aria-live="polite"><li class="muted">Loading articles…</li></ul>
+          </section>
         </section>
 
         <section id="manage-news" class="dashboard-view" aria-labelledby="news-heading" hidden>

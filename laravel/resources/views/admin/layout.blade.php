@@ -20,6 +20,9 @@
             <span>Digital News<small>Association</small></span>
         </a>
         <nav class="sidebar-nav" aria-label="Administration">
+            @hasSection('deskNavigation')
+                @yield('deskNavigation')
+            @else
             <a href="/admin"><i class="fas fa-th-large" aria-hidden="true"></i><span>Dashboard</span></a>
             <a href="/admin#manage-news"><i class="fas fa-newspaper" aria-hidden="true"></i><span>Manage News</span></a>
             <a href="/admin/news" @if (request()->is('admin/news')) aria-current="page" @endif><i class="fas fa-tags" aria-hidden="true"></i><span>Categories and scheduling</span></a>
@@ -30,6 +33,7 @@
             <a href="/admin/contact" @if (request()->is('admin/contact')) aria-current="page" @endif><i class="fas fa-envelope" aria-hidden="true"></i><span>Contact Messages</span></a>
             <a href="/admin/profile"><i class="fas fa-user-circle" aria-hidden="true"></i><span>Admin Profile</span></a>
             <a href="/admin#settings"><i class="fas fa-cog" aria-hidden="true"></i><span>Settings</span></a>
+            @endif
         </nav>
         <button id="sign-out" class="sidebar-logout" type="button" title="Logout"><i class="fas fa-sign-out-alt" aria-hidden="true"></i><span>Logout</span></button>
     </aside>
