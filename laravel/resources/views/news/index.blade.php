@@ -1,5 +1,6 @@
 @extends('news.layout')
 @section('title', __('public.news'))
+@section('description', 'Read reporting, announcements and updates from the Digital News Association and its network of digital news publishers.')
 @section('content')
 @php($emptyNews = $articles->total() === 0 && !request()->filled('q') && !request()->filled('category'))
 @php($lead = count($featured) ? $featured[0] : $articles->first())

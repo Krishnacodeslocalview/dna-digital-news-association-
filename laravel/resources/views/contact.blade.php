@@ -1,5 +1,6 @@
 @extends('news.layout')
 @section('title', __('public.contact'))
+@section('description', 'Contact the Digital News Association about membership, digital journalism support, self-regulation and general enquiries.')
 @section('content')
 <h1 data-ui-label>{{ __('public.contact_us') }}</h1>
 <p data-ui-label>{{ __('public.contact_intro') }}</p>

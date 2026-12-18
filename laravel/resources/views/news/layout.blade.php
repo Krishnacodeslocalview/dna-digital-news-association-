@@ -5,7 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') | Digital News Association</title>
     <meta name="description" content="@yield('description', 'Read the latest from the Digital News Association.')">
-    @yield('metadata')
+    <meta name="robots" content="index,follow">
+    @hasSection('metadata')
+        @yield('metadata')
+    @else
+        <link rel="canonical" href="{{ secure_url(request()->getPathInfo()) }}">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ trim($__env->yieldContent('title')) }} | Digital News Association">
+        <meta property="og:description" content="@yield('description', 'Read the latest from the Digital News Association.')">
+        <meta property="og:url" content="{{ secure_url(request()->getPathInfo()) }}">
+        <meta property="og:image" content="https://digitalnewsassociation.com/dna.png.webp">
+    @endif
     <link rel="icon" href="/favicon.png">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/assets/css/all.min.css">
@@ -29,11 +39,11 @@
         @else
         <nav class="dna-main-nav" aria-label="{{ __('public.navigation') }}">
             <a href="/">{{ __('public.home') }}</a>
-            <a href="/#about">{{ __('public.about') }}</a>
-            <a href="/#srb">{{ __('public.srb') }}</a>
-            <a href="/#why">{{ __('public.why_join') }}</a>
+            <a href="/about">{{ __('public.about') }}</a>
+            <a href="/the-srb">{{ __('public.srb') }}</a>
+            <a href="/why-join-dna">{{ __('public.why_join') }}</a>
             <a href="/members">{{ __('public.members') }}</a>
-            <a href="/#team">{{ __('public.board') }}</a>
+            <a href="/board">{{ __('public.board') }}</a>
             <a href="/news" @if (request()->is('news', 'news/*')) aria-current="page" @endif>{{ __('public.news') }}</a>
             @unless (request()->is('news'))
                 <a href="/contact" @if (request()->is('contact')) aria-current="page" @endif>{{ __('public.contact') }}</a>

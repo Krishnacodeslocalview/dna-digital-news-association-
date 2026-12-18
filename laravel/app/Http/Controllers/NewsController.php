@@ -16,6 +16,11 @@ use Illuminate\Validation\ValidationException;
 
 class NewsController
 {
+    private function slug(News $news): string
+    {
+        return (Str::slug(strip_tags($news->title)) ?: 'article').'-'.$news->id;
+    }
+
     private function records()
     {
         return News::query()->select('news.id', 'news.title', 'news.content', 'news.status', 'news.revision',
@@ -35,7 +40,7 @@ class NewsController
             'status' => $news->status === 'published' && $news->published_at?->isFuture() ? 'scheduled' : $news->status,
             'revision' => $news->revision, 'featured' => (bool) $news->is_featured,
             'categoryId' => $news->category_id, 'category' => $news->category_name, 'categorySlug' => $news->category_slug,
-            'url' => route('news.article', ['id' => $news->id, 'slug' => Str::slug($news->title) ?: 'article'], false),
+            'url' => route('news.clean', ['slug' => $this->slug($news)], false),
             'publishedAt' => $news->published_at?->toISOString(), 'createdAt' => $news->created_at?->toISOString(),
             'updatedAt' => $news->updated_at?->toISOString(),
             'imageUrl' => $news->hasImage ? '/media/news/'.$news->id : null,
@@ -139,6 +144,17 @@ class NewsController
             ? \App\Services\NewsPreview::metadata($news->image)
             : null;
         return view('news.article', compact('article', 'related', 'language', 'translation', 'preview'));
+    }
+
+    public function articleBySlug(Request $request, NewsTranslations $translations, string $slug)
+    {
+        abort_unless(preg_match('/-(\\d+)$/', $slug, $matches), 404);
+        $id = (int) $matches[1];
+        $news = $this->records()->published()->where('news.id', $id)->firstOrFail();
+        $expected = $this->slug($news);
+        abort_unless($slug === $expected, 404);
+
+        return $this->article($request, $translations, $id, Str::slug($news->title) ?: 'article');
     }
 
     public function details(int $id)

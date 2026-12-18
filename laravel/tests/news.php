@@ -138,7 +138,7 @@ function json($response): array
     return json_decode($response->getContent(), true, flags: JSON_THROW_ON_ERROR);
 }
 
-foreach (['/', '/members', '/news', '/contact', '/admin/login', '/dna-news.css', '/dna-news-admin.js', '/dna-public-language.js',
+foreach (['/', '/members', '/news', '/about', '/the-srb', '/why-join-dna', '/board', '/contact', '/admin/login', '/dna-news.css', '/dna-news-admin.js', '/dna-public-language.js',
     '/style.css', '/dna-admin.css', '/dna-design.css', '/admin-layout.js'] as $path) {
     status(sendRequest('GET', $path, json: false), 200, $path);
 }
@@ -158,11 +158,21 @@ foreach ($languageCodes as $code) {
     verify(str_contains($html, 'lang="'.$code.'" dir="'.$direction.'"'), "Document language or direction missing for $code.");
     verify(substr_count($html, 'class="dna-language-picker"') === 3, "Desktop, mobile or footer picker missing for $code.");
     verify(str_contains($html, 'Ratnakar Goundi'), "A personal name was changed for $code.");
-    foreach (['/about' => '/#about', '/board' => '/#team'] as $route => $target) {
-        $redirect = sendRequest('GET', $route, json: false);
-        status($redirect, 302, "$route $code");
-        verify(str_ends_with($redirect->headers->get('Location'), $target), "Section link failed for $code.");
+    $landingPages = [
+        '/about' => ['/about', 'About the Digital News Association'],
+        '/the-srb' => ['/the-srb', 'The Self-Regulatory Body | Digital News Association'],
+        '/why-join-dna' => ['/why-join-dna', 'Why Join the Digital News Association'],
+        '/board' => ['/board', 'Board of Directors | Digital News Association'],
+    ];
+    foreach ($landingPages as $route => [$canonical, $title]) {
+        $page = sendRequest('GET', $route, json: false);
+        status($page, 200, "$route $code");
+        $html = $page->getContent();
+        verify(substr_count($html, '<link rel="canonical" href="https://digitalnewsassociation.com'.$canonical.'">') === 1, "Wrong canonical for $route.");
+        verify(str_contains($html, '<title>'.$title.'</title>') && str_contains($html, '<meta name="description" content="')
+            && str_contains($html, '<meta name="robots" content="index,follow">') && str_contains($html, '<meta property="og:title"'), "SEO metadata missing for $route.");
     }
+    status(sendRequest('GET', '/srb', json: false), 301, "Legacy SRB URL $code");
     foreach (['/members', '/members2', '/news', '/contact'] as $route) {
         $pagePath = $route;
         $page = sendRequest('GET', $pagePath, json: false);
@@ -303,6 +313,8 @@ Carbon::setTestNow('2026-12-08 13:01:00 UTC');
 $page = sendRequest('GET', $article['url'], json: false);
 status($page, 200, 'Publish automatically at scheduled time');
 verify(str_contains($page->getContent(), '&lt;em&gt;editorial&lt;/em&gt;'), 'The article title was not escaped.');
+verify(str_contains($article['url'], '/news/an-editorial-'.$id), 'Article URL is not a readable unique slug.');
+status(sendRequest('GET', '/news/'.$id.'/an-emeditorialem', json: false), 200, 'Preserve legacy article URL');
 status(sendRequest('GET', '/news/'.$id.'/old-slug', json: false), 301, 'Canonical article URL');
 
 for ($index = 0; $index < 12; $index++) {
@@ -319,6 +331,12 @@ verify(str_contains($detailHtml, 'Related News'), 'Related articles are missing.
 $canonicalUrl = secure_url($article['url']);
 verify(str_contains($detailHtml, 'property="og:url" content="'.$canonicalUrl.'"'), 'Missing article URL.');
 verify(str_contains($detailHtml, 'https://wa.me/?text='.rawurlencode($article['title']."\nRead the full article: ".$canonicalUrl)), 'Wrong WhatsApp text.');
+$sitemap = sendRequest('GET', '/sitemap.xml', json: false);
+status($sitemap, 200, 'XML sitemap');
+verify(str_contains($sitemap->getContent(), '<loc>https://digitalnewsassociation.com'.$article['url'].'</loc>'), 'Sitemap omits a published article.');
+foreach (['/', '/news', '/about', '/the-srb', '/why-join-dna', '/members', '/board', '/contact'] as $publicPath) {
+    verify(str_contains($sitemap->getContent(), '<loc>https://digitalnewsassociation.com'.$publicPath.'</loc>'), "Sitemap omits $publicPath.");
+}
 
 config(['services.dna_translation.key' => 'fixture-only']);
 \Illuminate\Support\Facades\Http::preventStrayRequests();

@@ -14,6 +14,14 @@ use Illuminate\Validation\Rule;
 class WebsiteController
 {
     private const PUBLIC = ['index', 'members', 'members2', 'news'];
+    private const LANDING_PAGES = [
+        'about' => ['title' => 'About the Digital News Association', 'description' => 'Learn about the Digital News Association and its work to connect journalists and strengthen responsible digital journalism across India.', 'section' => 'about'],
+        'the-srb' => ['title' => 'The Self-Regulatory Body | Digital News Association', 'description' => 'Learn how the Digital News Association’s Self-Regulatory Body supports ethical digital news publishers and handles appeals under the IT Rules 2021.', 'section' => 'srb'],
+        'why-join-dna' => ['title' => 'Why Join the Digital News Association', 'description' => 'Explore DNA membership benefits, including journalist training, professional recognition, grievance support and a collective voice for digital publishers.', 'section' => 'why'],
+        'board' => ['title' => 'Board of Directors | Digital News Association', 'description' => 'Meet the Board of Directors guiding the Digital News Association and its mission to empower responsible journalism across India.', 'section' => 'team'],
+        'home' => ['title' => 'Digital News Association | Empowering Digital Journalism Across India', 'description' => 'The Digital News Association connects journalists and digital publishers through training, membership support and responsible self-regulation.', 'section' => null],
+        'members' => ['title' => 'Members | Digital News Association', 'description' => 'Explore the member publishers and digital news portals connected through the Digital News Association.', 'section' => null],
+    ];
     private const ADMIN = ['account', 'admin'];
 
     private function root(): string
@@ -31,7 +39,14 @@ class WebsiteController
     public function page(string $page = 'index')
     {
         abort_unless(in_array($page, self::PUBLIC, true), 404);
-        return $this->html($page);
+        return $this->html($page, false, null, $page === 'members' ? 'members' : 'home');
+    }
+
+    public function publicPage(string $slug)
+    {
+        abort_unless(isset(self::LANDING_PAGES[$slug]), 404);
+        if ($slug === 'members') return $this->html('members', false, null, 'members');
+        return $this->html('index', false, null, $slug);
     }
 
     public function account(Request $request)
@@ -46,7 +61,7 @@ class WebsiteController
         return $this->html('admin', true);
     }
 
-    private function html(string $page, bool $private = false, ?string $addition = null)
+    private function html(string $page, bool $private = false, ?string $addition = null, ?string $seoPage = null)
     {
         $pages = app(PageTranslations::class);
         $legacy = isset(PageTranslations::PAGES[$page]);
@@ -54,6 +69,23 @@ class WebsiteController
         $stylesheet = $legacy ? 'dna-public-theme.css' : 'dna-design.css';
         $version = filemtime(public_path($stylesheet));
         $html = str_replace('</head>', '<meta name="dna-backend" content="laravel"><link rel="stylesheet" href="/'.$stylesheet.'?v='.$version.'"></head>', $source);
+        if ($seoPage && isset(self::LANDING_PAGES[$seoPage])) {
+            $seo = self::LANDING_PAGES[$seoPage];
+            $canonical = 'https://digitalnewsassociation.com'.($seoPage === 'home' ? '/' : '/'.$seoPage);
+            if ($seo['section']) {
+                $html = str_replace('</body>', '<script>document.addEventListener("DOMContentLoaded",function(){var target=document.getElementById('.json_encode($seo['section']).');if(target)target.scrollIntoView();});</script></body>', $html);
+            }
+            $html = preg_replace('~<title>.*?</title>~is', '<title>'.htmlspecialchars($seo['title'], ENT_QUOTES, 'UTF-8').'</title>', $html, 1);
+            $html = preg_replace('~<link\\b[^>]*\\brel=["\\x27]canonical["\\x27][^>]*>~i', '', $html);
+            $html = preg_replace('~<meta\\b[^>]*\\b(?:name|property)=["\\x27](?:description|robots|og:type|og:title|og:description|og:url|og:image)["\\x27][^>]*>~i', '', $html);
+            $meta = '<meta name="description" content="'.htmlspecialchars($seo['description'], ENT_QUOTES, 'UTF-8').'">'
+                .'<meta name="robots" content="index,follow">'
+                .'<link rel="canonical" href="'.$canonical.'">'
+                .'<meta property="og:type" content="website"><meta property="og:title" content="'.htmlspecialchars($seo['title'], ENT_QUOTES, 'UTF-8').'">'
+                .'<meta property="og:description" content="'.htmlspecialchars($seo['description'], ENT_QUOTES, 'UTF-8').'">'
+                .'<meta property="og:url" content="'.$canonical.'"><meta property="og:image" content="https://digitalnewsassociation.com/dna.png.webp">';
+            $html = str_replace('</head>', $meta.'</head>', $html);
+        }
         $headers = ['Content-Type' => 'text/html; charset=UTF-8'];
         if ($legacy) {
             $html = str_replace('</head>', '<link rel="stylesheet" href="/dna-locales.css"><script src="/dna-language-transition.js?v='.filemtime(public_path('dna-language-transition.js')).'" defer></script></head>', $html);

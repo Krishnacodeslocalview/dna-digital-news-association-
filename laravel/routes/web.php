@@ -1,5 +1,6 @@
 <?php
 use App\Http\Controllers\StaffController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\MediaController;
@@ -15,13 +16,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [WebsiteController::class, 'page']);
-Route::get('/about', fn () => redirect('/#about'));
-Route::get('/srb', fn () => redirect('/#srb'));
-Route::get('/board', fn () => redirect('/#team'));
+Route::get('/about', fn (WebsiteController $website) => $website->publicPage('about'));
+Route::get('/the-srb', fn (WebsiteController $website) => $website->publicPage('the-srb'));
+Route::get('/srb', fn () => redirect('/the-srb', 301));
+Route::get('/why-join-dna', fn (WebsiteController $website) => $website->publicPage('why-join-dna'));
+Route::get('/board', fn (WebsiteController $website) => $website->publicPage('board'));
 Route::get('/contact', [ContactController::class, 'show']);
 Route::post('/contact', [ContactController::class, 'send'])->middleware('throttle:5,1,dna-contact:');
 Route::get('/news', [NewsController::class, 'index']);
 Route::get('/news.html', fn () => redirect('/news', 301));
+Route::get('/sitemap.xml', SitemapController::class);
 foreach (['index', 'members', 'members2'] as $page) {
     Route::get('/'.$page, fn (WebsiteController $website) => $website->page($page));
     Route::get('/'.$page.'.html', fn (WebsiteController $website) => $website->page($page));
@@ -51,6 +55,7 @@ Route::middleware(Administrator::class)->group(function () {
     Route::get('/admin/contact', [ContactController::class, 'inbox']);
 });
 Route::get('/news/{id}/{slug}', [NewsController::class, 'article'])->whereNumber('id')->name('news.article');
+Route::get('/news/{slug}', [NewsController::class, 'articleBySlug'])->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('news.clean');
 Route::get('/api/news', [NewsController::class, 'listing']);
 Route::get('/api/news-catalog', [NewsController::class, 'catalog']);
 Route::get('/api/news-categories', [NewsCategoryController::class, 'listing']);
