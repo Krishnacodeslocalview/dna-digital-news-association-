@@ -29,22 +29,31 @@
     @endif
 @endsection
 @section('content')
+<div class="dna-story">
 <article class="dna-news-reading">
+    <header class="dna-story-heading">
+        @if ($article['category'])
+            <span class="dna-story-category" dir="auto">{{ $article['category'] }}</span>
+        @endif
+        <h1 lang="{{ $translation ? $language : 'en' }}" dir="{{ $translation && $language === 'ur' ? 'rtl' : 'auto' }}">{{ $headline }}</h1>
+        <div class="dna-news-byline">
+            <span>{{ __('By') }} <strong><bdi>{{ $article['author'] }}</bdi></strong></span>
+            <time datetime="{{ $article['publishedAt'] }}">{{ \Illuminate\Support\Carbon::parse($article['publishedAt'])->setTimezone('Asia/Kolkata')->locale(app()->getLocale())->translatedFormat('j F Y') }}</time>
+        </div>
+    </header>
     @if ($article['imageUrl'])
         <img class="dna-news-cover" src="{{ $article['imageUrl'] }}" alt="{{ $headline }}" fetchpriority="high">
     @endif
-    <h1 lang="{{ $translation ? $language : 'en' }}" dir="{{ $translation && $language === 'ur' ? 'rtl' : 'auto' }}">{{ $translation?->translated_title ?? $article['title'] }}</h1>
-    <p class="dna-news-byline">{{ __('By') }} {{ $article['author'] }} &middot; <time datetime="{{ $article['publishedAt'] }}">{{ \Illuminate\Support\Carbon::parse($article['publishedAt'])->setTimezone('Asia/Kolkata')->locale(app()->getLocale())->translatedFormat('j F Y') }}</time></p>
     @if ($language !== 'en' && !$translation)
         <p role="status" data-ui-label>{{ __('public.article_fallback') }}</p>
     @endif
     <div class="dna-news-content" lang="{{ $translation ? $language : 'en' }}" dir="{{ $translation && $language === 'ur' ? 'rtl' : 'auto' }}">
-        @if ($translation)
-            <p class="dna-news-plain">{{ $translation->translated_content }}</p>
-        @elseif ($article['contentFormat'] === 'markdown')
+        @if (!$translation && $article['contentFormat'] === 'markdown')
             {!! \Illuminate\Support\Str::markdown($article['content'], ['html_input' => 'strip', 'allow_unsafe_links' => false, 'max_nesting_level' => 20]) !!}
         @else
-            <p class="dna-news-plain">{{ $article['content'] }}</p>
+            @foreach (preg_split('/\R(?:\h*\R)+/u', trim($translation?->translated_content ?? $article['content']), -1, PREG_SPLIT_NO_EMPTY) as $paragraph)
+                <p class="dna-news-plain">{{ $paragraph }}</p>
+            @endforeach
         @endif
     </div>
     @php($share = rawurlencode($canonical))
@@ -63,8 +72,19 @@
 @if (count($related))
     <section class="dna-news-related" aria-labelledby="related-news">
         <h2 id="related-news" data-ui-label>{{ __('public.related') }}</h2>
-        <div class="dna-news-grid">@each('news.card', $related, 'entry')</div>
+        @foreach ($related as $entry)
+            <a class="dna-story-link" href="{{ $entry['url'] }}" data-article-link>
+                @if ($entry['imageUrl'])
+                    <img src="{{ $entry['imageUrl'] }}" alt="" loading="lazy">
+                @endif
+                <span>
+                    @if ($entry['category']) <small dir="auto">{{ $entry['category'] }}</small> @endif
+                    <bdi lang="{{ $entry['language'] ?? 'en' }}">{{ $entry['title'] }}</bdi>
+                </span>
+            </a>
+        @endforeach
     </section>
 @endif
 <a class="dna-news-back-link" href="/news" data-ui-label>{{ __('public.back_to_news') }}</a>
+</div>
 @endsection
